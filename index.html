@@ -483,7 +483,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
         <div class="fr">
           <div class="fg"><label class="fl">Nom client</label><input class="fi" id="nc-n" placeholder="Marie Dupont"></div>
           <div class="fg"><label class="fl">Email client</label><input type="email" class="fi" id="nc-e" placeholder="client@email.com"></div>
-          <div class="fg"><label class="fl">Expiration</label><input type="date" class="fi" id="nc-exp"></div>
+          <div class="fg"><label class="fl">Expiration (fin prévue du bilan)</label><input type="date" class="fi" id="nc-exp"></div>
         </div>
         <div class="fr2">
           <div class="fg"><label class="fl">Email consultant (reçoit les résultats)</label><input type="email" class="fi" id="nc-ce" placeholder="contact@rodrigueponcet.fr"></div>
@@ -547,7 +547,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
       </div>
       <div class="asec" id="purge-wrap">
         <h3>Conservation des données</h3>
-        <p style="font-size:.81rem;color:var(--tl);margin-bottom:12px;">Les résultats sont conservés 3 ans maximum. Ce bouton supprime définitivement les résultats de plus de 3 ans (aucun résultat plus récent n'est touché).</p>
+        <p style="font-size:.81rem;color:var(--tl);margin-bottom:12px;">Les résultats sont des documents de travail. Un mois après la date d'expiration du code (fin prévue du bilan), le code et ses résultats ne sont plus affichés. Ce bouton supprime définitivement de la base les résultats de plus de 3 ans.</p>
         <button class="btn-cr" style="background:#074F6A;" onclick="purgeRes()">Purger les résultats de plus de 3 ans</button>
       </div>
     </div>
@@ -1134,7 +1134,7 @@ function buildIntroAdmin(){
     +'<div class="cred"><h4>Pour l’auditeur Qualiopi</h4><p>Ces évaluations s’inscrivent dans la <strong>phase d’investigation</strong> du bilan (L.6313-4 Code du travail). Présentées comme <strong>supports pédagogiques</strong>. Consentement éclairé horodaté (et accord parental déclaré pour les mineurs en BOS), traçabilité complète disponible.</p></div>'
     +'<div class="cred"><h4>Pour le prescripteur (France Travail, OPCO, RH)</h4><p>Les outils sont fondés sur des modèles reconnus (Schwartz, Holland, Jung). Ils ne sont pas utilisés à des fins de sélection ou de recrutement. Chaque résultat est interprété en entretien avec un consultant formé, dans le respect du cadre déontologique. RP Coaching &amp; Formation est certifié <strong>Qualiopi</strong> et titulaire du NDA 27390135539.</p></div>'
     +'<div class="cred"><h4>Pour le bénéficiaire inquiet</h4><p>Ces évaluations ne sont pas des tests à étiquette. Elles aident à <strong>mieux se connaître</strong>, pas à se classer. Les résultats sont partagés avec le consultant grâce au code résultat. Il n’y a pas de bonnes ou de mauvaises réponses.</p></div>'
-    +'<div class="cred"><h4>Traçabilité pour audit</h4><ul style="font-size:.83rem;color:var(--tx);line-height:1.8;padding-left:16px;"><li>Date et heure de chaque passation</li><li>Consentement éclairé accepté avant accès (accord parental déclaré en BOS)</li><li>Code nominatif avec expiration</li><li>Consultant créateur identifié</li><li>Résultats conservés 3 ans maximum (purge depuis l’onglet Résultats)</li></ul></div></div>'
+    +'<div class="cred"><h4>Traçabilité pour audit</h4><ul style="font-size:.83rem;color:var(--tx);line-height:1.8;padding-left:16px;"><li>Date et heure de chaque passation</li><li>Consentement éclairé accepté avant accès (accord parental déclaré en BOS)</li><li>Code nominatif avec expiration</li><li>Consultant créateur identifié</li><li>Codes et résultats masqués un mois après l’expiration du code (fin prévue du bilan) ; suppression définitive en base au plus tard après 3 ans</li></ul></div></div>'
     +'<div class="icard"><div class="icard-icon">⚖️</div><h3>Protection juridique</h3>'
     +'<div class="prot"><h4>Mention obligatoire dans vos documents clients</h4>'
     +'<div class="legal-quote">« Les outils d’évaluation utilisés (Boussole de Valeurs, Orientation Professionnelle, Signature Comportementale) sont des instruments développés dans le cadre de la méthodologie RELIANCE®, inspirés de modèles psychométriques reconnus. Ils constituent des supports de réflexion professionnelle et ne sauraient être assimilés à des tests psychométriques normés ou à des diagnostics cliniques. »</div>'
@@ -1463,9 +1463,9 @@ var SAXES=[
   {k:'JP',t:'Organisation',qbc:'Comment vous vous organisez',qbos:'Comment tu t\'organises',
    L:{c:'J',l:'Organisé(e)',bc:'Vous aimez planifier, structurer et tenir un cap.',bos:'Tu aimes prévoir, planifier et avancer avec un plan.'},
    R:{c:'P',l:'Flexible',bc:'Vous préférez vous adapter au fur et à mesure et garder vos options ouvertes.',bos:'Tu préfères t\'adapter au fur et à mesure et garder plusieurs options.'}},
-  {k:'AT',t:'Confiance',qbc:'Comment vous vivez la pression',qbos:'Comment tu vis la pression',
-   L:{c:'A',l:'Assertif(ve)',bc:'Vous restez plutôt serein(e) et confiant(e) face à la pression.',bos:'Tu restes plutôt calme et confiant(e), même sous pression.'},
-   R:{c:'T',l:'Turbulent(e)',bc:'Vous vous remettez volontiers en question ; le stress peut être plus présent, mais il nourrit souvent votre exigence.',bos:'Tu te remets souvent en question et le stress peut être plus présent : c\'est aussi un moteur pour progresser.'}}
+  {k:'AT',t:'Face à la pression',qbc:'Comment vous vivez la pression',qbos:'Comment tu vis la pression',
+   L:{c:'A',l:'Serein(e)',bc:'Vous restez plutôt serein(e) et confiant(e) face à la pression.',bos:'Tu restes plutôt calme et confiant(e), même sous pression.'},
+   R:{c:'T',l:'Vigilant(e)',bc:'Vous vous remettez volontiers en question ; le stress peut être plus présent, mais il nourrit souvent votre exigence.',bos:'Tu te remets souvent en question et le stress peut être plus présent : c\'est aussi un moteur pour progresser.'}}
 ];
 function sIntensity(d){
   if(d<=55)return 'équilibré';
@@ -1504,10 +1504,12 @@ function htmlS(r,p){
       +'<span class="sax-p r'+(side==='r'?' on':'')+'">'+ax.R.l+'</span></div>'
       +'<div class="sax-res">'+lbl+'</div>'
       +'<div class="sax-txt">'+txt+'</div>'
+      +(ax.k==='AT'?'<div class="sax-txt" style="font-style:italic;margin-top:4px;">'+(b?'Cette dimension complète ton profil : elle montre comment tu vis la pression. Elle ne fait pas partie des 4 lettres de ton type. Aucun côté n\'est meilleur que l\'autre.'
+        :'Cette dimension complète votre profil : elle décrit votre manière de vivre la pression. Elle ne fait pas partie des 4 lettres de votre type. Aucun côté n\'est meilleur que l\'autre.')+'</div>':'')
       +'</div>';
   }
   // Signification des lettres du type
-  var letters='',t=(r.type||'')+(r.variant||''),j,a,c;
+  var letters='',t=(r.type||'').slice(0,4),j,a,c;
   for(j=0;j<SAXES.length&&j<t.length;j++){
     a=SAXES[j];c=t.charAt(j);
     letters+='<span class="sletter"><b>'+c+'</b> '+(c===a.L.c?a.L.l:a.R.l)+'</span>';
@@ -1517,7 +1519,7 @@ function htmlS(r,p){
       :'Sur chaque axe, la barre part du centre et va vers votre préférence. Plus elle est longue, plus la préférence est nette. Aucun côté n\'est meilleur que l\'autre.')+'</p>'
     +axHtml
     +'<div class="codeblk"><div class="cblbl">'+(b?'Ton type RELIANCE®':'Votre type RELIANCE®')+'</div>'
-    +'<div class="cbval">'+r.type+'-'+r.variant+'</div>'
+    +'<div class="cbval">'+r.type+'</div>'
     +'<div class="cbsub">'+ti.n+'</div>'
     +'<div class="sletters">'+letters+'</div></div></div>'
     +'<div class="rsec"><h3>'+(b?'Ton profil en bref':'Votre profil en bref')+'</h3>'
@@ -1620,6 +1622,9 @@ function handleAuthError(e){
   toast('Erreur de connexion à la base. Réessayez.');return false;
 }
 function codeExpired(c){return c.expiry&&new Date(c.expiry+'T23:59:59')<new Date();}
+// Déc. 2026 : un mois après l'expiration (fin prévue du bilan), le code et ses résultats ne sont plus affichés.
+// Ils restent en base jusqu'à la purge (suppression définitive : routine à confier à un informaticien).
+function codeMasque(c){if(!c||c.isConsultant||!c.expiry)return false;var d=new Date(String(c.expiry).slice(0,10)+'T23:59:59');d.setMonth(d.getMonth()+1);return d<new Date();}
 
 async function renderCl(){
   var tb=document.getElementById('tbl-cl');
@@ -1628,7 +1633,7 @@ async function renderCl(){
   try{codes=await loadCodes(true);}catch(e){handleAuthError(e);tb.innerHTML='';return;}
   var html='',i,c,badge,icons,cbadge,consName,cb;
   for(i=0;i<codes.length;i++){
-    c=codes[i];if(c.isConsultant)continue;
+    c=codes[i];if(c.isConsultant||codeMasque(c))continue;
     badge=!c.active?'<span class="b-su">Suspendu</span>':codeExpired(c)?'<span class="b-ex">Expiré</span>':'<span class="b-ok">Actif</span>';
     icons='';if(c.tests){for(var t=0;t<c.tests.length;t++)icons+=TM[c.tests[t]]?TM[c.tests[t]].icon:'';}
     cbadge=c.consentGiven?'<span class="b-ok">✓ '+fmtD(c.consentDate)+(isBos(c.parcours)&&c.consentParent?' · parents':'')+'</span>':'<span class="b-ex">En attente</span>';
@@ -1723,6 +1728,7 @@ async function renderRes(){
   el.innerHTML='<div class="nodata">Chargement...</div>';
   var arr;
   try{arr=((await rpc('tests_liste_resultats',{p_auth:S.auth}))||[]).map(mapRes);}catch(e){handleAuthError(e);el.innerHTML='';return;}
+  try{var cds=await loadCodes(),msk={};cds.forEach(function(c){if(codeMasque(c))msk[c.code]=1;});arr=arr.filter(function(r){return !msk[r.accessCode];});}catch(e){}
   _resCache=arr;
   if(!arr.length){el.innerHTML='<div class="nodata">Aucun résultat.</div>';return;}
   var html='',i,r,m;
@@ -1747,7 +1753,9 @@ async function lookupRes(){
   try{
     var row=await rpc('tests_resultat',{p_auth:S.auth,p_result_code:code});
     if(!row){toast('Code introuvable.');return;}
-    openRes(mapRes(row));
+    var rr=mapRes(row);
+    try{var cds=await loadCodes(),cc=cds.filter(function(c){return c.code===rr.accessCode;})[0];if(codeMasque(cc)){toast('Résultat masqué : code expiré depuis plus d\'un mois.');return;}}catch(e){}
+    openRes(rr);
   }catch(e){handleAuthError(e);}
 }
 async function purgeRes(){

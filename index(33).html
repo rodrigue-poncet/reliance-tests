@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELIANCE® — Plateforme d'Évaluation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#2C5F7A;--pd:#074F6A;--pl:#3A7A96;--o:#E97132;--od:#D4621F;--cr:#F7F4EF;--cd:#EDE9E1;--tx:#1A2730;--tl:#5A7080;--w:#fff;--ok:#2A7A4B;--er:#C0392B;--br:rgba(44,95,122,.15);--go:#B5954A;}
+*{margin:0;padding:0;box-sizing:border-box;}button{-webkit-appearance:none;appearance:none;}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-height:100vh;}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+#screen-login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#074F6A 0%,#0A6A8A 60%,#074F6A 100%);position:relative;overflow:hidden;}
+#screen-login::before{content:'';position:absolute;top:-30%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(233,113,50,.1),transparent 65%);pointer-events:none;}
+.lbox{background:rgba(247,244,239,.07);backdrop-filter:blur(24px);border:1px solid rgba(247,244,239,.18);border-radius:22px;padding:52px 44px;width:100%;max-width:440px;position:relative;z-index:1;animation:up .55s ease;}
+.llogo{text-align:center;margin-bottom:20px;}
+.llogo .brand{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--cr);letter-spacing:.1em;line-height:1;}
+.llogo .brand span{color:var(--o);}
+.llogo .sub{font-size:.7rem;color:rgba(247,244,239,.5);letter-spacing:.24em;text-transform:uppercase;margin-top:6px;}
+.ltabs{display:flex;margin-bottom:24px;border-radius:10px;overflow:hidden;border:1px solid rgba(247,244,239,.2);}
+.ltab{flex:1;padding:10px;background:transparent;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;color:rgba(247,244,239,.5);transition:all .2s;}
+.ltab.act{background:rgba(247,244,239,.15);color:var(--cr);font-weight:500;}
+.llbl{font-size:.72rem;color:rgba(247,244,239,.6);letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px;display:block;}
+.linp{width:100%;padding:13px 16px;background:rgba(247,244,239,.1);border:1px solid rgba(247,244,239,.2);border-radius:10px;color:var(--cr);font-family:'DM Sans',sans-serif;font-size:.95rem;transition:all .2s;margin-bottom:14px;}
+.linp::placeholder{color:rgba(247,244,239,.28);}
+.linp:focus{outline:none;border-color:var(--o);background:rgba(247,244,239,.15);}
+.lerr{color:#FF8A80;font-size:.8rem;margin-bottom:12px;display:none;text-align:center;}
+.lbtn{width:100%;padding:14px;background:#E97132;background:var(--o);color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;-webkit-appearance:none;appearance:none;max-height:52px;}
+.lbtn:hover{background:var(--od);transform:translateY(-1px);}
+.ladm{text-align:center;margin-top:16px;font-size:.72rem;color:rgba(247,244,239,.3);cursor:pointer;transition:color .2s;}
+.ladm:hover{color:rgba(247,244,239,.55);}
+
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;}
+.moverlay.open{display:flex;}
+.mbox{background:white;border-radius:16px;padding:34px;max-width:500px;width:90vw;max-height:85vh;overflow-y:auto;}
+.mbox h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--pd);margin-bottom:18px;}
+.mclose{float:right;padding:5px 12px;background:transparent;border:1px solid var(--br);border-radius:6px;cursor:pointer;font-size:.78rem;color:var(--tl);}
+
+#screen-intro{display:none;min-height:100vh;}
+.ihero{background:linear-gradient(135deg,var(--pd),var(--p));padding:54px 40px 46px;text-align:center;color:white;position:relative;overflow:hidden;}
+.ihero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(233,113,50,.12),transparent 60%);}
+.ibadge{display:inline-block;padding:6px 16px;border:1px solid rgba(233,113,50,.5);border-radius:20px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,239,.7);margin-bottom:16px;}
+.ihero h1{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;margin-bottom:9px;position:relative;}
+.ihero .isub{font-size:.97rem;color:rgba(247,244,239,.7);max-width:500px;margin:0 auto 7px;line-height:1.6;position:relative;}
+.ihero .iwelc{font-size:.84rem;color:rgba(233,113,50,.9);margin-top:11px;font-weight:500;position:relative;}
+.ibody{max-width:820px;margin:0 auto;padding:42px 20px 56px;}
+.icard{background:white;border-radius:16px;padding:32px;margin-bottom:16px;border:1px solid var(--br);animation:up .4s ease;}
+.icard-icon{font-size:1.7rem;margin-bottom:11px;}
+.icard h3{font-family:'Cormorant Garamond',serif;font-size:1.28rem;color:var(--pd);margin-bottom:10px;}
+.icard p{font-size:.86rem;color:var(--tl);line-height:1.72;margin-bottom:7px;}
+.icard p strong{color:var(--tx);}
+.icard ul{font-size:.86rem;color:var(--tx);line-height:1.72;padding-left:18px;margin-top:5px;}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-bottom:16px;}
+.imini{background:rgba(44,95,122,.05);border:1px solid var(--br);border-radius:12px;padding:16px;text-align:center;}
+.imini .mico{font-size:1.45rem;margin-bottom:6px;}
+.imini h4{font-size:.82rem;font-weight:600;color:var(--pd);margin-bottom:3px;}
+.imini p{font-size:.75rem;color:var(--tl);line-height:1.5;}
+.cred{background:rgba(44,95,122,.04);border-left:4px solid var(--p);border-radius:0 10px 10px 0;padding:18px 22px;margin-bottom:11px;}
+.cred h4{font-size:.77rem;font-weight:600;color:var(--pd);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;}
+.cred p{font-size:.84rem;color:var(--tx);line-height:1.68;}
+.prot{background:rgba(181,149,74,.04);border-left:4px solid var(--go);border-radius:0 10px 10px 0;padding:18px 22px;margin-bottom:11px;}
+.prot h4{font-size:.77rem;font-weight:600;color:var(--go);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;}
+.prot ul{font-size:.84rem;color:var(--tx);line-height:1.68;padding-left:16px;}
+.legal-quote{background:rgba(7,79,106,.06);border:1px solid rgba(7,79,106,.2);border-radius:10px;padding:16px 20px;margin-bottom:12px;font-size:.84rem;color:var(--tx);line-height:1.75;font-style:italic;}
+.devbox{background:#1A2730;border-radius:12px;padding:18px 20px;margin-top:12px;}
+.devbox-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+.devbox-lbl{font-size:.68rem;color:rgba(247,244,239,.38);letter-spacing:.12em;text-transform:uppercase;}
+.devbox-copy{padding:5px 11px;background:var(--o);border:none;border-radius:6px;color:white;font-size:.7rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.devbox pre{font-family:monospace;font-size:.77rem;color:#A8D8EA;line-height:1.7;white-space:pre-wrap;}
+.ibtn{display:block;width:100%;padding:16px;background:#2C5F7A;background:var(--p);color:white;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;text-align:center;margin-top:7px;-webkit-appearance:none;appearance:none;}
+.ibtn:hover{background:var(--pd);transform:translateY(-1px);}
+
+#screen-dashboard{display:none;min-height:100vh;}
+.dh{background:var(--pd);padding:17px 38px;display:flex;align-items:center;justify-content:space-between;}
+.dh-brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:300;color:var(--cr);letter-spacing:.07em;}
+.dh-brand span{color:var(--o);}
+.dh-user{display:flex;align-items:center;gap:11px;}
+.dh-uname{font-size:.8rem;color:rgba(247,244,239,.6);}
+.btn-out{padding:7px 13px;background:transparent;border:1px solid rgba(247,244,239,.24);border-radius:20px;color:rgba(247,244,239,.5);font-size:.73rem;cursor:pointer;transition:all .2s;}
+.btn-out:hover{border-color:var(--o);color:var(--o);}
+.dbody{padding:42px 38px;max-width:1080px;margin:0 auto;}
+.dwelc{margin-bottom:38px;}
+.dwelc h1{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:300;color:var(--pd);margin-bottom:7px;}
+.dwelc p{color:var(--tl);font-size:.87rem;line-height:1.65;max-width:540px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:19px;}
+.tcard{background:white;border-radius:16px;padding:30px 26px;border:1px solid var(--br);position:relative;overflow:hidden;transition:all .3s;cursor:pointer;}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 13px 42px rgba(44,95,122,.13);border-color:var(--p);}
+.tcard.done{border-color:var(--ok);background:linear-gradient(135deg,white,#F0FAF4);}
+.tcnum{font-family:'Cormorant Garamond',serif;font-size:3.6rem;font-weight:300;color:var(--cd);position:absolute;top:13px;right:19px;line-height:1;}
+.tcico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:14px;}
+.ico-v{background:rgba(44,95,122,.1);}
+.ico-o{background:rgba(233,113,50,.1);}
+.ico-s{background:rgba(7,79,106,.1);}
+.tcsub{font-size:.68rem;color:var(--o);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.tctitle{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;color:var(--pd);margin-bottom:8px;}
+.tcdesc{font-size:.8rem;color:var(--tl);line-height:1.6;margin-bottom:14px;}
+.tcmeta{display:flex;gap:11px;font-size:.71rem;color:var(--tl);margin-bottom:11px;}
+.tcmeta span::before{content:'·';margin-right:3px;color:var(--o);}
+.bavail{display:inline-block;padding:5px 11px;border-radius:20px;font-size:.68rem;font-weight:500;background:rgba(44,95,122,.1);color:var(--p);}
+.bdone{display:inline-block;padding:5px 11px;border-radius:20px;font-size:.68rem;font-weight:500;background:rgba(42,122,75,.1);color:var(--ok);}
+.dfoot{margin-top:46px;padding-top:18px;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;}
+.dfoot-brand{font-size:.78rem;color:var(--tl);}
+
+#screen-test{display:none;min-height:100vh;background:var(--cr);}
+.ttop{background:white;border-bottom:1px solid var(--br);padding:13px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:13px;}
+.ttitle{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;color:var(--pd);white-space:nowrap;}
+.pwrap{flex:1;max-width:300px;}
+.plbl{display:flex;justify-content:space-between;font-size:.68rem;color:var(--tl);margin-bottom:4px;}
+.pbar{height:4px;background:var(--cd);border-radius:2px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--p),var(--o));border-radius:2px;transition:width .4s ease;}
+.spill{font-size:.7rem;color:var(--tl);padding:4px 9px;border:1px solid var(--br);border-radius:20px;white-space:nowrap;}
+.spill.warn{color:var(--o);border-color:rgba(233,113,50,.3);}
+.spill.none{color:var(--er);border-color:rgba(192,57,43,.3);}
+.btn-bk{padding:6px 13px;background:transparent;border:1px solid var(--br);border-radius:20px;color:var(--tl);font-size:.73rem;cursor:pointer;transition:all .2s;}
+.btn-bk:hover{border-color:var(--p);color:var(--p);}
+.tcont{max-width:730px;margin:0 auto;padding:40px 18px 76px;}
+.qblk{display:none;animation:up .3s ease;}
+.qblk.act{display:block;}
+.qnum{font-size:.7rem;color:var(--o);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px;}
+.qtxt{font-family:'Cormorant Garamond',serif;font-size:1.42rem;font-weight:400;color:var(--tx);line-height:1.55;margin-bottom:7px;}
+.qctx{font-size:.81rem;color:var(--tl);margin-bottom:28px;line-height:1.6;font-style:italic;}
+.lkrt{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:11px;}
+.llbls{display:flex;justify-content:space-between;font-size:.67rem;color:var(--tl);margin-bottom:19px;}
+.lbtn{aspect-ratio:1;border:2px solid var(--br);border-radius:10px;background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.lbtn .vn{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:600;color:var(--tl);}
+.lbtn:hover{border-color:var(--p);background:rgba(44,95,122,.05);transform:translateY(-2px);}
+.lbtn.sel{border-color:var(--p);background:var(--p);}
+.lbtn.sel .vn{color:white;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:19px;}
+.obtn{padding:14px 19px;background:white;border:2px solid var(--br);border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s;text-align:left;}
+.obtn:hover{border-color:var(--p);background:rgba(44,95,122,.03);}
+.obtn.sel{border-color:var(--p);background:rgba(44,95,122,.06);}
+.obtn.sel .radio{background:var(--p);border-color:var(--p);}
+.obtn.sel .radio::after{opacity:1;}
+.radio{width:17px;height:17px;min-width:17px;border-radius:50%;border:2px solid var(--br);position:relative;transition:all .2s;}
+.radio::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:white;opacity:0;transition:opacity .2s;}
+.otxt{font-size:.87rem;color:var(--tx);line-height:1.4;}
+.navbtns{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:9px;}
+.btn-prev{padding:10px 19px;background:transparent;border:1px solid var(--br);border-radius:8px;color:var(--tl);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.83rem;transition:all .2s;}
+.btn-prev:hover{border-color:var(--p);color:var(--p);}
+.btn-skip{padding:10px 15px;background:transparent;border:1px dashed rgba(90,112,128,.38);border-radius:8px;color:var(--tl);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.79rem;transition:all .2s;}
+.btn-skip:hover:not(:disabled){border-color:var(--o);color:var(--o);}
+.btn-skip:disabled{opacity:.3;cursor:not-allowed;}
+.btn-next{padding:11px 27px;background:#2C5F7A;background:var(--p);color:white;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:500;transition:all .2s;-webkit-appearance:none;appearance:none;}
+.btn-next:hover{background:var(--pd);}
+.btn-next:disabled{opacity:.4;cursor:not-allowed;}
+
+#screen-results{display:none;min-height:100vh;background:var(--cr);}
+.rh{background:linear-gradient(135deg,var(--pd),var(--p));padding:48px 38px 40px;text-align:center;color:white;}
+.rh .rlbl{font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.5);margin-bottom:9px;}
+.rh h2{font-family:'Cormorant Garamond',serif;font-size:2.15rem;font-weight:300;margin-bottom:6px;}
+.rh .runame{font-size:.9rem;color:rgba(247,244,239,.68);}
+.rbody{max-width:830px;margin:0 auto;padding:40px 18px;}
+.rsec{background:white;border-radius:16px;padding:32px;margin-bottom:19px;border:1px solid var(--br);}
+.rsec h3{font-family:'Cormorant Garamond',serif;font-size:1.28rem;color:var(--pd);margin-bottom:20px;}
+.bitem{margin-bottom:11px;}
+.brow{display:flex;justify-content:space-between;margin-bottom:4px;font-size:.81rem;}
+.bname{font-weight:500;color:var(--tx);}
+.bscore{color:var(--p);font-weight:500;}
+.btrack{height:7px;background:var(--cd);border-radius:4px;overflow:hidden;}
+.bfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--p),var(--o));transition:width 1s cubic-bezier(.4,0,.2,1);width:0;}
+.codeblk{background:var(--pd);color:white;border-radius:12px;padding:19px 23px;margin-top:19px;}
+.cblbl{font-size:.67rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,244,239,.5);margin-bottom:6px;}
+.cbval{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:300;letter-spacing:.2em;color:var(--o);}
+.cbsub{font-size:.82rem;color:rgba(247,244,239,.62);margin-top:3px;}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:9px;margin-top:14px;}
+.rchip{padding:10px 13px;background:rgba(44,95,122,.05);border:1px solid rgba(44,95,122,.13);border-radius:8px;text-decoration:none;display:flex;flex-direction:column;gap:3px;transition:all .2s;}
+.rchip:hover{background:rgba(44,95,122,.1);border-color:var(--p);transform:translateY(-1px);}
+.rccode{font-size:.68rem;font-weight:600;color:var(--o);letter-spacing:.07em;}
+.rcname{font-size:.78rem;color:var(--tx);}
+.mbig{text-align:center;margin-bottom:27px;}
+.mltrs{font-family:'Cormorant Garamond',serif;font-size:4.4rem;font-weight:300;color:var(--pd);letter-spacing:.15em;line-height:1;}
+.mname{font-size:1rem;color:var(--o);font-weight:500;margin-top:6px;}
+.maxes{display:flex;flex-direction:column;gap:12px;margin-top:22px;}
+.maxe{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:8px;}
+.albl{font-size:.75rem;color:var(--tl);font-weight:500;}
+.albl.right{text-align:right;}
+.albl.dom{color:var(--pd);}
+.abar{height:7px;background:var(--cd);border-radius:4px;overflow:hidden;}
+.afill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--p),var(--o));transition:width 1s ease;width:0;}
+.vtop3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;}
+.vcard{background:var(--cr);border-radius:12px;padding:15px 11px;text-align:center;border:1px solid var(--br);}
+.vcard .vrank{font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--o);line-height:1;margin-bottom:3px;}
+.vcard .vn{font-size:.8rem;font-weight:500;color:var(--pd);margin-bottom:3px;}
+.vcard .vd{font-size:.7rem;color:var(--tl);line-height:1.45;}
+.pdesc{background:linear-gradient(135deg,rgba(44,95,122,.05),rgba(233,113,50,.04));border-radius:12px;padding:19px;margin-top:19px;border-left:3px solid var(--o);}
+.pdesc p{font-size:.86rem;color:var(--tx);line-height:1.7;}
+.rcodebox{background:linear-gradient(135deg,var(--pd),var(--p));border-radius:16px;padding:28px;text-align:center;color:white;margin-bottom:19px;}
+.rcodebox p{font-size:.79rem;color:rgba(247,244,239,.66);margin-bottom:12px;line-height:1.65;}
+.rcbig{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;letter-spacing:.25em;color:var(--o);border:1px solid rgba(233,113,50,.4);border-radius:10px;padding:10px 21px;display:inline-block;margin-bottom:14px;}
+.btn-cpr{padding:9px 18px;background:rgba(247,244,239,.15);border:1px solid rgba(247,244,239,.3);border-radius:8px;color:white;font-family:'DM Sans',sans-serif;font-size:.79rem;cursor:pointer;transition:all .2s;margin-right:6px;}
+.btn-cpr:hover{background:rgba(247,244,239,.25);}
+.btn-eml{padding:9px 18px;background:var(--o);border:none;border-radius:8px;color:white;font-family:'DM Sans',sans-serif;font-size:.79rem;cursor:pointer;transition:all .2s;}
+.btn-eml:hover{background:var(--od);}
+.ract{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap;}
+.btn-pdf{padding:11px 22px;background:var(--pd);color:white;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;transition:all .2s;}
+.btn-pdf:hover{background:var(--p);}
+.btn-bdash{padding:11px 22px;background:transparent;color:var(--tl);border:1px solid var(--br);border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;transition:all .2s;}
+.btn-bdash:hover{border-color:var(--p);color:var(--p);}
+
+#screen-admin{display:none;min-height:100vh;background:var(--cr);}
+.ah{background:var(--pd);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+.ah-title{font-family:'Cormorant Garamond',serif;font-size:1.28rem;color:var(--cr);font-weight:300;}
+.atabs{display:flex;border-radius:8px;overflow:hidden;border:1px solid rgba(247,244,239,.2);}
+.atab{padding:7px 15px;background:transparent;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;color:rgba(247,244,239,.46);transition:all .2s;}
+.atab.act{background:rgba(247,244,239,.15);color:var(--cr);}
+.abody{max-width:940px;margin:0 auto;padding:36px 18px;}
+.apanel{display:none;}
+.apanel.act{display:block;}
+.asec{background:white;border-radius:16px;padding:26px;margin-bottom:16px;border:1px solid var(--br);}
+.asec h3{font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--pd);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--br);}
+.fr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fl{font-size:.7rem;color:var(--tl);letter-spacing:.08em;text-transform:uppercase;}
+.fi{padding:9px 12px;border:1px solid var(--br);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.84rem;color:var(--tx);transition:border-color .2s;}
+.fi:focus{outline:none;border-color:var(--p);}
+.ckrow{display:flex;gap:15px;margin-bottom:12px;flex-wrap:wrap;}
+.cki{display:flex;align-items:center;gap:6px;font-size:.81rem;color:var(--tx);cursor:pointer;}
+.cki input{cursor:pointer;accent-color:var(--p);}
+.btn-cr{padding:10px 19px;background:var(--o);color:white;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.81rem;font-weight:500;transition:all .2s;}
+.btn-cr:hover{background:var(--od);}
+.tbl{width:100%;border-collapse:collapse;font-size:.79rem;}
+.tbl th{padding:8px 11px;background:var(--cr);color:var(--tl);font-weight:500;text-align:left;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;}
+.tbl td{padding:10px 11px;border-top:1px solid var(--br);color:var(--tx);}
+.cv{font-family:monospace;font-size:.85rem;color:var(--pd);font-weight:500;}
+.b-ok{padding:2px 8px;background:rgba(42,122,75,.1);color:var(--ok);border-radius:20px;font-size:.68rem;font-weight:500;}
+.b-ex{padding:2px 8px;background:rgba(90,112,128,.1);color:var(--tl);border-radius:20px;font-size:.68rem;}
+.b-su{padding:2px 8px;background:rgba(192,57,43,.1);color:var(--er);border-radius:20px;font-size:.68rem;}
+.bsm{padding:3px 8px;background:transparent;border:1px solid var(--br);border-radius:4px;cursor:pointer;font-size:.68rem;color:var(--tl);transition:all .2s;margin-left:2px;}
+.bsm:hover{border-color:var(--p);color:var(--p);}
+.bsm-del{padding:3px 8px;background:transparent;border:1px solid rgba(192,57,43,.2);border-radius:4px;cursor:pointer;font-size:.68rem;color:var(--er);transition:all .2s;margin-left:2px;}
+.bsm-del:hover{background:rgba(192,57,43,.05);}
+.bsm-sus{padding:3px 8px;background:transparent;border:1px solid rgba(181,149,74,.3);border-radius:4px;cursor:pointer;font-size:.68rem;color:var(--go);transition:all .2s;margin-left:2px;}
+.rentry{background:var(--cr);border-radius:10px;padding:15px 17px;margin-bottom:9px;border:1px solid var(--br);}
+.rentry-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.rentry-n{font-weight:500;color:var(--pd);font-size:.87rem;}
+.rentry-d{font-size:.7rem;color:var(--tl);}
+.tbadge{padding:3px 9px;background:rgba(44,95,122,.08);border-radius:20px;font-size:.69rem;color:var(--p);font-weight:500;}
+.rcode{font-family:monospace;font-size:.75rem;color:var(--tl);margin-top:4px;}
+.btn-view{padding:4px 10px;background:var(--p);color:white;border:none;border-radius:6px;cursor:pointer;font-size:.69rem;transition:all .2s;}
+.btn-view:hover{background:var(--pd);}
+.nodata{text-align:center;color:var(--tl);font-size:.85rem;padding:34px;}
+
+
+.pbadge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.66rem;font-weight:600;letter-spacing:.05em;vertical-align:middle;}
+.pbadge.bc{background:rgba(44,95,122,.1);color:var(--p);}
+.pbadge.bos{background:rgba(233,113,50,.12);color:var(--od);}
+.parrow{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.parrow label{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--br);border-radius:8px;cursor:pointer;font-size:.82rem;}
+.parrow input{accent-color:var(--p);}
+.aitem{margin-bottom:14px;}
+.arow{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px;}
+.apct{font-size:.72rem;color:var(--tl);white-space:nowrap;}
+.atrack{height:7px;background:var(--cd);border-radius:4px;overflow:hidden;}
+.albl.act{color:var(--pd);font-weight:600;}
+.rwarn{background:rgba(233,113,50,.08);border:1px solid rgba(233,113,50,.35);border-left:4px solid var(--o);border-radius:12px;padding:16px 18px;margin-bottom:19px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.rwarn-t{font-size:.84rem;color:var(--tx);line-height:1.65;flex:1;min-width:240px;}
+.rcfail{background:rgba(192,57,43,.25);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:.8rem;}
+.rrap{padding:0;}
+.rrap.o{border-left:4px solid var(--o);}
+.rrap.p{border-left:4px solid var(--p);}
+.rrap-in{background:linear-gradient(135deg,rgba(44,95,122,.05),rgba(233,113,50,.03));border-radius:12px;padding:22px;}
+.rkick{font-size:.7rem;color:var(--o);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;}
+.rrap h3{margin-bottom:12px;font-size:1.4rem;}
+.rdef{font-size:.86rem;color:var(--tx);line-height:1.75;margin-bottom:14px;}
+.rbox{background:white;border-radius:8px;padding:12px 14px;margin-bottom:10px;}
+.rbox-l{font-size:.7rem;font-weight:600;color:var(--pd);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.rbox p{font-size:.82rem;color:var(--tx);line-height:1.68;}
+.rbox.vig{background:rgba(233,113,50,.06);}
+.rbox.vig .rbox-l{color:var(--od);}
+.rbox.ok .rbox-l{color:var(--ok);}
+.rbox.er .rbox-l{color:var(--er);}
+.rgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rgrid2 .rbox{margin-bottom:10px;}
+.hcode{background:rgba(44,95,122,.06);border-left:3px solid var(--p);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:16px;}
+.hcode-l{font-size:.72rem;color:var(--tl);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.hcode-v{font-family:Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--pd);letter-spacing:.15em;}
+.hcode-s{font-size:.81rem;color:var(--tl);margin-top:4px;}
+.rbox-wrap{background:rgba(7,79,106,.05);border-radius:12px;padding:20px;}
+.howto{background:rgba(233,113,50,.08);border-left:3px solid var(--o);border-radius:0 8px 8px 0;padding:13px 15px;margin-bottom:16px;}
+.howto-l{font-size:.75rem;font-weight:600;color:var(--od);margin-bottom:8px;}
+.howto ol{font-size:.81rem;color:var(--tx);line-height:1.85;padding-left:16px;}
+.riasec-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:#2C5F7A;color:white;border-radius:8px;text-decoration:none;font-size:.84rem;font-weight:500;}
+.cbox{background:rgba(44,95,122,.05);border-radius:10px;padding:16px;margin:14px 0;}
+.cbox p,.cpara{font-size:.84rem;color:var(--tx);line-height:1.75;}
+.cpara{margin-bottom:14px;}
+.cchk{background:rgba(233,113,50,.06);border:1px solid rgba(233,113,50,.25);border-radius:10px;padding:16px;}
+.cchk label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:.84rem;color:var(--tx);line-height:1.65;}
+.cchk input{margin-top:3px;accent-color:#2C5F7A;width:18px;height:18px;min-width:18px;}
+.tblwrap{overflow-x:auto;}
+.sax-intro{font-size:.8rem;color:var(--tl);line-height:1.6;margin:-4px 0 18px;}
+.sax{padding:14px 0;border-bottom:1px solid var(--br);}
+.sax:last-of-type{border-bottom:none;}
+.sax-h{display:flex;align-items:baseline;gap:10px;margin-bottom:9px;flex-wrap:wrap;}
+.sax-t{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--o);}
+.sax-q{font-size:.8rem;color:var(--tl);}
+.sax-row{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;gap:12px;}
+.sax-p{font-size:.78rem;color:var(--tl);}
+.sax-p.r{text-align:right;}
+.sax-p.on{color:var(--pd);font-weight:600;}
+.sax-track{position:relative;height:10px;background:var(--cd);border-radius:5px;}
+.sax-mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--pd);opacity:.35;border-radius:1px;}
+.sax-fill{position:absolute;top:0;bottom:0;transition:width 1s ease;}
+.sax-fill.tr{left:50%;border-radius:0 5px 5px 0;background:linear-gradient(90deg,var(--p),var(--o));}
+.sax-fill.tl{right:50%;border-radius:5px 0 0 5px;background:linear-gradient(270deg,var(--p),var(--o));}
+.sax-res{font-size:.8rem;font-weight:600;color:var(--pd);margin-top:9px;}
+.sax-txt{font-size:.82rem;color:var(--tx);line-height:1.6;margin-top:3px;}
+.sletters{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;}
+.sletter{font-size:.76rem;color:rgba(255,255,255,.75);}
+.sletter b{color:var(--o);font-weight:600;margin-right:2px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:11px 19px;background:var(--pd);color:white;border-radius:10px;font-size:.83rem;z-index:9999;display:none;animation:up .3s ease;box-shadow:0 8px 26px rgba(0,0,0,.2);}
+
+@media print{
+  #screen-login,#screen-dashboard,#screen-test,#screen-admin,#screen-intro,.ttop,.ract,.btn-bdash,.rcodebox{display:none!important;}
+  #screen-results{display:block!important;}
+  .rh{background:var(--pd)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:white;}
+  .rwarn .btn-pdf{display:none!important;}
+}
+@media(max-width:620px){
+  .lbox{padding:28px 16px;margin:12px;}
+  .dbody,.abody{padding:22px 13px;}
+  .tgrid{grid-template-columns:1fr;}
+  .fr,.fr2{grid-template-columns:1fr;}
+  .lkrt{grid-template-columns:repeat(3,1fr);}
+  .vtop3{grid-template-columns:1fr;}
+  .rgrid2{grid-template-columns:1fr;}
+  .sax-row{grid-template-columns:78px 1fr 78px;gap:8px;}
+  .sax-p{font-size:.7rem;}
+  .maxe{grid-template-columns:70px 1fr 70px;}
+}
+</style>
+</head>
+<body>
+
+<div id="screen-login">
+  <div class="lbox">
+    <div class="llogo">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;">
+        <img id="logo-login" alt="RP Coaching" style="height:64px;filter:brightness(0) invert(1);">
+        <div style="text-align:left;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:white;letter-spacing:.06em;line-height:1.15;">TESTS RELIANCE<span style="font-size:1rem;vertical-align:super;font-size:.75em;">®</span></div>
+          <div style="font-size:.68rem;color:rgba(247,244,239,.5);letter-spacing:.18em;text-transform:uppercase;margin-top:2px;">Plateforme d'évaluation</div>
+        </div>
+      </div>
+      <div class="sub" style="font-size:.62rem;opacity:.6;">Méthode RELIANCE® · Marque déposée INPI</div>
+    </div>
+    <div class="ltabs">
+      <button class="ltab act" id="tab-b" onclick="setTab('b')">Bénéficiaire</button>
+      <button class="ltab" id="tab-c" onclick="setTab('c')">Consultant</button>
+    </div>
+    <label class="llbl" id="lbl-name">Votre prénom et nom</label>
+    <input type="text" class="linp" id="inp-name" placeholder="Ex : Marie Dupont" autocomplete="off">
+    <label class="llbl" id="lbl-code">Code d'accès</label>
+    <input type="text" class="linp" id="inp-code" placeholder="Ex : RP-ABC-1234" autocomplete="off">
+    <div class="lerr" id="lerr"></div>
+    <button id="btn-login-main" class="lbtn" onclick="doLogin()" style="background:#E97132;color:white;-webkit-appearance:none;padding:14px;max-height:52px;">Accéder →</button>
+    <div class="ladm" onclick="openM('m-admpw')">&#9881; Accès dirigeant</div>
+    <div class="ladm" style="margin-top:6px;font-size:.68rem;" onclick="openM('m-apropos')">&#9432; À propos des évaluations</div>
+  </div>
+</div>
+
+<div class="moverlay" id="m-admpw">
+  <div class="mbox" style="max-width:330px;">
+    <h3>Accès dirigeant</h3>
+    <input type="password" id="admpw" class="fi" placeholder="Mot de passe" style="width:100%;margin-bottom:9px;padding:11px 13px;">
+    <div id="admpw-err" style="color:var(--er);font-size:.78rem;margin-bottom:9px;display:none;">Mot de passe incorrect.</div>
+    <div style="display:flex;gap:9px;">
+      <button class="btn-cr" style="flex:1;" onclick="doAdminLogin()">Connexion</button>
+      <button class="btn-bdash" style="padding:10px 13px;" onclick="closeM('m-admpw')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="moverlay" id="m-apropos">
+  <div class="mbox">
+    <button class="mclose" onclick="closeM('m-apropos')">&#10005; Fermer</button>
+    <h3>À propos des évaluations RELIANCE®</h3>
+    <div style="font-size:.83rem;color:var(--tx);line-height:1.75;">
+      <div style="margin-bottom:16px;">
+        <strong style="color:var(--pd);">Boussole de Valeurs — Modèle Schwartz</strong>
+        <p style="margin-top:4px;">Fondé sur les travaux de Shalom H. Schwartz (1992), validé dans plus de 80 pays et plus de 200 études scientifiques. Identifie 10 valeurs humaines universelles structurées en continuum. Les questions RELIANCE® utilisent une reformulation projective originale pour réduire les biais de désirabilité sociale.</p>
+      </div>
+      <div style="margin-bottom:16px;">
+        <strong style="color:var(--pd);">Orientation Professionnelle — Modèle RIASEC (Holland)</strong>
+        <p style="margin-top:4px;">Fondé sur les travaux de John L. Holland (1959-1997). Cadre d’orientation le plus utilisé au monde, intégré dans les systèmes France Travail, ONISEP et OCDE. Les résultats sont explorés via le moteur RIASEC Investigation (Fabien Beltrame), basé sur le ROME de France Travail.</p>
+      </div>
+      <div style="margin-bottom:16px;">
+        <strong style="color:var(--pd);">Signature Comportementale — Inspiré du MBTI</strong>
+        <p style="margin-top:4px;">Inspiré de la théorie des types psychologiques de C.G. Jung (1921), popularisée par Myers &amp; Briggs. Le 5ème axe s’appuie sur le modèle Big Five. Aucune question ne reproduit les instruments sous copyright. Les questions et les descriptions de profils sont des créations originales de RP Coaching &amp; Formation ; les noms de profils reprennent des appellations d’usage courant.</p>
+      </div>
+      <div style="background:rgba(44,95,122,.05);border-radius:8px;padding:12px 14px;font-size:.79rem;color:var(--tl);">
+        Ces évaluations sont des <strong>supports de réflexion professionnelle</strong> utilisés dans le cadre d’un bilan de compétences (L.6313-4 du Code du travail) ou d’un bilan d’orientation. Ils existent en version adulte (BC) et en version jeunes (BOS). Elles ne constituent pas des tests psychométriques certifiés ni des diagnostics cliniques.
+        <br><br>RP Coaching &amp; Formation — SIRET 851 939 322 00042 — Certifié Qualiopi — Méthode RELIANCE® déposée à l’INPI
+      </div>
+    </div>
+  </div>
+</div>
+<div id="screen-intro">
+  <div class="ihero">
+    <div class="ibadge" id="ibadge">Bienvenue</div>
+    <h1 id="ih1">RELIANCE&#174;</h1>
+    <div class="isub" id="isub"></div>
+    <div class="iwelc" id="iwelc"></div>
+  </div>
+  <div class="ibody" id="ibody"></div>
+</div>
+
+<div id="screen-dashboard">
+  <div class="dh">
+    <div class="dh-brand" style="display:flex;align-items:center;gap:13px;">
+      <img id="logo-dash" alt="RP Coaching" style="height:44px;filter:brightness(0) invert(1);">
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--cr);letter-spacing:.06em;line-height:1.15;">TESTS RELIANCE<span style="font-size:.65em;vertical-align:super;">®</span></div>
+        <div style="font-size:.62rem;color:rgba(247,244,239,.42);letter-spacing:.14em;text-transform:uppercase;margin-top:1px;">Méthode RELIANCE®</div>
+      </div>
+    </div>
+    <div class="dh-user">
+      <div class="dh-uname" id="dh-uname"></div>
+      <button class="btn-out" onclick="doLogout()">Déconnexion</button>
+    </div>
+  </div>
+  <div class="dbody">
+    <div class="dwelc">
+      <h1 id="dgreet">Bonjour</h1>
+      <p id="dintro">Voici vos tests disponibles. Réalisez-les dans l'ordre recommandé pour une expérience optimale.</p>
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="dfoot">
+      <div class="dfoot-brand">RP Coaching &amp; Formation · Méthode RELIANCE® · Marque déposée INPI</div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-test">
+  <div class="ttop">
+    <div class="ttitle" id="ttitle"></div>
+    <div class="pwrap">
+      <div class="plbl"><span id="ptxt">Q 1</span><span id="ppct">0%</span></div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    </div>
+    <div id="spwrap" style="display:none;"><div class="spill" id="spill"></div></div>
+    <button class="btn-bk" onclick="confirmBack()">&#8592; Tableau de bord</button>
+  </div>
+  <div class="tcont" id="tcont"></div>
+</div>
+
+<div id="screen-results">
+  <div class="rh">
+    <div class="rlbl" id="rlbl"></div>
+    <h2 id="rh2"></h2>
+    <div class="runame" id="runame"></div>
+    <div style="font-size:.7rem;color:rgba(247,244,239,.37);margin-top:4px;" id="rdt"></div>
+  </div>
+  <div class="rbody" id="rbody"></div>
+</div>
+
+<div id="screen-admin">
+  <div class="ah">
+    <div class="ah-title" id="ah-title">&#9881; Administration RELIANCE&#174;</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div class="atabs">
+        <button class="atab act" data-tab="clients" onclick="goAdmin('clients')">Codes clients</button>
+        <button class="atab" data-tab="consultants" onclick="swAdm('consultants')">Consultants</button>
+        <button class="atab" data-tab="resultats" onclick="swAdm('resultats')">Résultats</button>
+      </div>
+      <button class="btn-out" onclick="doLogout()">Quitter</button>
+    </div>
+  </div>
+  <div class="abody">
+
+    <div class="apanel act" id="panel-clients">
+      <div class="asec">
+        <h3>Créer un code client</h3>
+        <div class="fl" style="margin-bottom:7px;">Parcours</div>
+        <div class="parrow">
+          <label><input type="radio" name="nc-par" value="bc" checked> <strong>BC</strong> &nbsp;Bilan de compétences (adulte, vouvoiement)</label>
+          <label><input type="radio" name="nc-par" value="bos"> <strong>BOS</strong> &nbsp;Bilan d'orientation (jeune, tutoiement)</label>
+        </div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Nom client</label><input class="fi" id="nc-n" placeholder="Marie Dupont"></div>
+          <div class="fg"><label class="fl">Email client</label><input type="email" class="fi" id="nc-e" placeholder="client@email.com"></div>
+          <div class="fg"><label class="fl">Expiration (fin prévue du bilan)</label><input type="date" class="fi" id="nc-exp"></div>
+        </div>
+        <div class="fr2">
+          <div class="fg"><label class="fl">Email consultant (reçoit les résultats)</label><input type="email" class="fi" id="nc-ce" placeholder="contact@rodrigueponcet.fr"></div>
+          <div class="fg"><label class="fl">Code personnalisé (optionnel)</label><input class="fi" id="nc-cu" placeholder="Auto-généré si vide"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div class="fl" style="margin-bottom:7px;">Tests accessibles</div>
+          <div class="ckrow">
+            <label class="cki"><input type="checkbox" id="ck-v" checked> &#127843; Boussole de Valeurs</label>
+            <label class="cki"><input type="checkbox" id="ck-o" checked> &#127919; Orientation Professionnelle</label>
+            <label class="cki"><input type="checkbox" id="ck-s" checked> &#10022; Signature Comportementale</label>
+          </div>
+        </div>
+        <button class="btn-cr" onclick="createClient()">+ Créer le code</button>
+      </div>
+      <div class="asec">
+        <h3>Codes existants</h3>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>Code</th><th>Client</th><th>Parcours</th><th>Tests</th><th>Expiration</th><th>Créé par</th><th>Consentement</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody id="tbl-cl"></tbody></table></div>
+      </div>
+    <div style='margin-top:12px;'>
+      <button class='btn-cr' style='background:#074F6A;' onclick='exportConsentements()'>&#8595; Exporter les consentements (CSV)</button>
+    </div>
+    </div>
+
+    <div class="apanel" id="panel-consultants">
+      <div class="asec">
+        <h3>Créer un accès consultant</h3>
+        <p style="font-size:.81rem;color:var(--tl);margin-bottom:14px;">Le consultant reçoit un code <strong>CONS-XXXX-XXXX</strong>. Il accède à son espace, crée des codes pour ses clients et consulte leurs résultats. Il ne voit jamais les clients des autres.</p>
+        <div class="fr">
+          <div class="fg"><label class="fl">Nom consultant</label><input class="fi" id="nco-n" placeholder="Sophie Martin"></div>
+          <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="nco-e" placeholder="sophie@reliance.fr"></div>
+          <div class="fg"><label class="fl">Expiration licence</label><input type="date" class="fi" id="nco-exp"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div class="fl" style="margin-bottom:7px;">Tests qu'il peut déployer</div>
+          <div class="ckrow">
+            <label class="cki"><input type="checkbox" id="ck-cov" checked> &#127843; Boussole de Valeurs</label>
+            <label class="cki"><input type="checkbox" id="ck-coo" checked> &#127919; Orientation Professionnelle</label>
+            <label class="cki"><input type="checkbox" id="ck-cos" checked> &#10022; Signature Comportementale</label>
+          </div>
+        </div>
+        <button class="btn-cr" onclick="createConsultant()">+ Créer le compte consultant</button>
+      </div>
+      <div class="asec">
+        <h3>Consultants actifs</h3>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>Code</th><th>Consultant</th><th>Email</th><th>Tests</th><th>Expiration</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody id="tbl-co"></tbody></table></div>
+      </div>
+    </div>
+
+    <div class="apanel" id="panel-resultats">
+      <div class="asec">
+        <h3>Résultats reçus</h3>
+        <p style="font-size:.81rem;color:var(--tl);margin-bottom:14px;">Saisissez un code résultat reçu par email ou SMS, ou retrouvez ci-dessous tous les résultats enregistrés.</p>
+        <div style="display:flex;gap:9px;margin-bottom:20px;">
+          <input class="fi" id="res-lu" placeholder="Code résultat (ex: RES-ABC123)" style="flex:1;">
+          <button class="btn-cr" onclick="lookupRes()">Rechercher</button>
+        </div>
+        <div id="res-list"></div>
+      </div>
+      <div class="asec" id="purge-wrap">
+        <h3>Conservation des données</h3>
+        <p style="font-size:.81rem;color:var(--tl);margin-bottom:12px;">Les résultats sont des documents de travail. Un mois après la date d'expiration du code (fin prévue du bilan), le code et ses résultats ne sont plus affichés. Ce bouton supprime définitivement de la base les résultats de plus de 3 ans.</p>
+        <button class="btn-cr" style="background:#074F6A;" onclick="purgeRes()">Purger les résultats de plus de 3 ans</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="moverlay" id="m-confirm">
+  <div class="mbox" style="max-width:400px;">
+    <h3>Confirmation</h3>
+    <p id="m-conf-msg" style="font-size:.86rem;color:var(--tx);line-height:1.6;margin-bottom:18px;"></p>
+    <div style="display:flex;gap:9px;justify-content:flex-end;">
+      <button class="btn-bdash" id="m-conf-no" style="padding:10px 16px;">Annuler</button>
+      <button class="btn-cr" id="m-conf-ok">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIGURATION SUPABASE (clé publique : l'accès aux données passe par des fonctions sécurisées) ──
+var SB_URL='https://zjsgzspvrtliypckixkf.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpqc2d6c3B2cnRsaXlwY2tpeGtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MDcxMzIsImV4cCI6MjA5MTA4MzEzMn0.DeEgheyFeE3dM2GjGMFcQy63KoqcT7jHHt9SymqTb-4';
+var LOGO_URI='data:image/png;base64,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';
+
+
+// ── VERSION BC (adultes, vouvoiement) ──
+var VM={
+  "A":{l:"Autonomie",d:"Indépendance de pensée et d'action, curiosité, créativité"},
+  "S":{l:"Stimulation",d:"Enthousiasme, goût du défi, besoin de nouveauté"},
+  "H":{l:"Hédonisme",d:"Plaisir, bien-être, qualité de vie"},
+  "R":{l:"Réussite",d:"Accomplissement, compétence reconnue, ambition"},
+  "P":{l:"Pouvoir",d:"Influence, leadership, statut social"},
+  "SE":{l:"Sécurité",d:"Stabilité, protection, prévisibilité"},
+  "C":{l:"Conformité",d:"Respect des règles, autodiscipline, cohésion"},
+  "T":{l:"Tradition",d:"Attachement aux racines, modération, continuité"},
+  "B":{l:"Bienveillance",d:"Loyauté, entraide, responsabilité envers les proches"},
+  "U":{l:"Universalisme",d:"Justice sociale, ouverture, protection du vivant"},
+};
+
+var OM={
+  "R":{l:"Réaliste",e:"🔧",d:"Concret, manuel, technique — vous aimez voir et toucher le résultat de votre travail."},
+  "I":{l:"Investigateur",e:"🔬",d:"Analytique, curieux, rigoureux — vous aimez comprendre en profondeur."},
+  "Ar":{l:"Artistique",e:"🎨",d:"Créatif, expressif, intuitif — vous avez besoin d'originalité et de liberté."},
+  "So":{l:"Social",e:"🤝",d:"Empathique, communicant, altruiste — vous vous épanouissez dans la relation."},
+  "E":{l:"Entrepreneur",e:"🚀",d:"Leader, persuasif, ambitieux — vous aimez convaincre, décider et avoir de l'impact."},
+  "C":{l:"Conventionnel",e:"📋",d:"Organisé, rigoureux, fiable — vous appréciez l'ordre, les procédures et la précision."},
+};
+
+var MBTI={
+  "INTJ":{n:"L'Architecte",d:"Stratège visionnaire et indépendant, vous combinez imagination et détermination pour concrétiser vos ambitions les plus exigeantes."},
+  "INTP":{n:"Le Logicien",d:"Penseur innovant assoiffé de connaissance, vous analysez tout en profondeur. Votre logique affutée fait de vous un résolveur de problèmes hors pair."},
+  "ENTJ":{n:"Le Commandant",d:"Leader né, vous incarnez la détermination et la vision stratégique. Votre charisme vous permet d'atteindre des objectifs ambitieux."},
+  "ENTP":{n:"Le Débatteur",d:"Esprit vif et inventif, vous questionnez les certitudes et explorez les idées sous tous les angles."},
+  "INFJ":{n:"L'Idéaliste",d:"Porteur d'une vision claire du futur, vous combinez intuition profonde et engagement humain fort."},
+  "INFP":{n:"Le Médiateur",d:"Animé(e) par des valeurs profondes, vous cherchez à donner du sens à tout ce que vous faites."},
+  "ENFJ":{n:"Le Protagoniste",d:"Charismatique et inspirant(e), vous avez un talent naturel pour aider les autres à réaliser leur potentiel."},
+  "ENFP":{n:"Le Catalyseur",d:"Esprit libre et enthousiaste, vous voyez le potentiel partout. Votre énergie transforme les obstacles en opportunités."},
+  "ISTJ":{n:"Le Logisticien",d:"Fiable, méthodique et engagé(e), vous incarnez le sens du devoir. Votre rigueur fait de vous un pilier solide."},
+  "ISFJ":{n:"Le Gardien",d:"Protecteur(trice) attentionné(e) et dévoué(e), vous mettez votre énergie au service des autres."},
+  "ESTJ":{n:"Le Directeur",d:"Organisateur(trice) né(e), vous mettez de l'ordre et faites avancer les choses efficacement."},
+  "ESFJ":{n:"Le Consul",d:"Attentionné(e) et sociable, vous créez l'harmonie et prenez soin des autres naturellement."},
+  "ISTP":{n:"Le Virtuose",d:"Artisan(e) pragmatique et curieux(se), vous improvisez des solutions élégantes aux problèmes concrets."},
+  "ISFP":{n:"L'Explorateur",d:"Sensible et spontané(e), vous vivez dans le présent et cherchez à exprimer qui vous êtes."},
+  "ESTP":{n:"L'Entrepreneur",d:"Énergique et perceptif(ve), vous êtes dans l'action et aimez relever des défis concrets."},
+  "ESFP":{n:"L'Animateur",d:"Spontané(e), énergique et enthousiaste, vous rendez la vie plus agréable autour de vous."},
+};
+
+
+var VQ=[
+  {id:1,d:"A",t:"Vous reconnaissez-vous dans cette personne : elle organise son travail à sa façon, sans attendre qu'on lui indique quoi faire.",c:"Elle valorise la liberté de choisir sa propre manière d'avancer."},
+  {id:2,d:"A",t:"Ce profil vous correspond-il : elle explore toujours des approches nouvelles, même quand les méthodes habituelles fonctionnent bien.",c:"La curiosité intellectuelle et le goût de l'expérimentation font partie de son quotidien."},
+  {id:3,d:"A",t:"Vous reconnaissez-vous dans cette description : exprimer des idées originales est pour elle une source profonde de satisfaction.",c:"Elle a besoin de créer, d'inventer, de laisser sa marque."},
+  {id:4,d:"A",t:"Ce comportement vous ressemble-t-il : elle définit ses propres objectifs plutôt que de suivre ceux qu'on lui impose.",c:"L'autodétermination est au coeur de sa motivation."},
+  {id:5,d:"S",t:"Vous reconnaissez-vous dans ce profil : elle s'épanouit dans les situations imprévues qui demandent des solutions créatives.",c:"Elle trouve l'imprévisible stimulant plutôt qu'anxiogène."},
+  {id:6,d:"S",t:"Ce trait vous correspond-il : elle recherche activement les changements de rythme et les nouvelles expériences dans sa vie professionnelle.",c:"La variété est pour elle une source d'énergie."},
+  {id:7,d:"S",t:"Vous reconnaissez-vous dans cette personne : elle est attirée par les projets ambitieux et légèrement risqués plutôt que par les tâches routinières.",c:"Elle préfère l'adrénaline du défi au confort de la répétition."},
+  {id:8,d:"S",t:"Ce besoin vous parle-t-il : elle a besoin de sentir que sa vie professionnelle est dynamique et en constante évolution.",c:"La stagnation lui pèse rapidement."},
+  {id:9,d:"H",t:"Vous reconnaissez-vous dans cette attitude : elle s'accorde des moments de plaisir et de satisfaction, considérant cela essentiel.",c:"Elle ne sacrifie pas son bien-être au profit de la seule performance."},
+  {id:10,d:"H",t:"Ce comportement vous ressemble-t-il : elle cherche à trouver du plaisir dans ses activités quotidiennes, même les plus ordinaires.",c:"Profiter de l'instant présent est une valeur importante pour elle."},
+  {id:11,d:"H",t:"Vous reconnaissez-vous dans cette priorité : une bonne qualité de vie au travail compte autant pour elle que les résultats obtenus.",c:"L'environnement et l'ambiance influencent fortement son engagement."},
+  {id:12,d:"H",t:"Ce trait vous correspond-il : elle pense qu'il est important de se faire plaisir et de savourer ce que la vie lui offre.",c:"Elle n'attend pas toujours à plus tard pour apprécier le présent."},
+  {id:13,d:"R",t:"Vous reconnaissez-vous dans cette personne : elle tient à démontrer ses compétences et à être reconnue pour ses réalisations.",c:"La validation de son expertise par les autres est une source de motivation forte."},
+  {id:14,d:"R",t:"Ce moteur vous parle-t-il : elle est animée par l'ambition d'atteindre des objectifs élevés et de progresser continuellement.",c:"Elle se fixe des standards exigeants et s'efforce de les dépasser."},
+  {id:15,d:"R",t:"Vous reconnaissez-vous dans cette identité professionnelle : réussir dans son domaine et être perçue comme compétente est fondamental pour elle.",c:"La performance est au coeur de qui elle est."},
+  {id:16,d:"R",t:"Ce type de satisfaction vous correspond-il : elle aime se mesurer à des défis difficiles et ressentir la satisfaction d'avoir réussi.",c:"L'accomplissement lui procure un sentiment fort de valeur personnelle."},
+  {id:17,d:"P",t:"Vous reconnaissez-vous dans ce profil : elle est à l'aise dans les positions où elle peut influencer les décisions et orienter les choix collectifs.",c:"Le leadership naturel fait partie de sa façon d'être."},
+  {id:18,d:"P",t:"Cette valeur vous parle-t-elle : elle accorde de l'importance au statut social et à la reconnaissance de son autorité dans son domaine.",c:"Être reconnue comme une référence a de la valeur pour elle."},
+  {id:19,d:"P",t:"Vous reconnaissez-vous dans cette aspiration : elle cherche à développer son influence et à avoir un impact sur son entourage professionnel.",c:"Avoir du poids dans les décisions lui importe."},
+  {id:20,d:"P",t:"Ce besoin vous correspond-il : occuper une position de responsabilité et diriger des équipes est une aspiration naturelle pour elle.",c:"Le pouvoir d'agir sur les choses la motive en profondeur."},
+  {id:21,d:"SE",t:"Vous reconnaissez-vous dans ce besoin : elle a besoin de stabilité et de prévisibilité dans sa vie professionnelle pour fonctionner au mieux.",c:"L'incertitude prolongée lui coûte de l'énergie."},
+  {id:22,d:"SE",t:"Cette priorité vous correspond-elle : elle veille à protéger la sécurité et le bien-être des personnes qui lui sont proches.",c:"Préserver les siens est une priorité profonde."},
+  {id:23,d:"SE",t:"Vous reconnaissez-vous dans cette préférence : elle apprécie les environnements organisés, avec des règles claires et des processus stables.",c:"La structure lui permet d'être pleinement efficace."},
+  {id:24,d:"SE",t:"Ce comportement vous parle-t-il : anticiper les risques et construire des situations stables est sa façon naturelle d'agir.",c:"Elle préfère la prévoyance à l'improvisation."},
+  {id:25,d:"C",t:"Vous reconnaissez-vous dans cette posture : elle respecte les règles et les normes en vigueur, même quand cela lui demande des efforts.",c:"Elle considère que le cadre collectif mérite d'être respecté."},
+  {id:26,d:"C",t:"Ce souci vous correspond-il : elle fait attention à ne pas perturber le fonctionnement du groupe par des comportements impulsifs.",c:"La cohésion collective passe avant ses envies du moment."},
+  {id:27,d:"C",t:"Vous reconnaissez-vous dans cette valeur : s'intégrer harmonieusement dans un collectif lui tient vraiment à coeur.",c:"Elle adapte son comportement aux attentes de son environnement professionnel."},
+  {id:28,d:"C",t:"Ce principe vous parle-t-il : la discipline personnelle et le respect des engagements sont pour elle des valeurs non négociables.",c:"Tenir sa parole est fondamental."},
+  {id:29,d:"T",t:"Vous reconnaissez-vous dans cet attachement : elle accorde une valeur profonde aux pratiques et traditions qui ont fait leurs preuves.",c:"Elle respecte ce qui a été transmis et ne rejette pas facilement le passé."},
+  {id:30,d:"T",t:"Ce lien vous correspond-il : elle est attachée à ses racines culturelles, familiales ou professionnelles.",c:"Son histoire et ses appartenances font partie de son identité."},
+  {id:31,d:"T",t:"Vous reconnaissez-vous dans cette sagesse : elle préfère les évolutions progressives aux changements radicaux qui remettent tout en question.",c:"La continuité est pour elle une forme de prudence bienveillante."},
+  {id:32,d:"T",t:"Ces qualités vous parlent-elles : la modération et l'humilité font partie de sa façon de vivre et de travailler.",c:"Elle n'a pas besoin d'être sous les projecteurs pour se sentir accomplie."},
+  {id:33,d:"B",t:"Vous reconnaissez-vous dans ce moteur : elle trouve un sens profond à aider les personnes de son entourage quotidien.",c:"Elle est naturellement attentive aux besoins de ceux qu'elle côtoie."},
+  {id:34,d:"B",t:"Cette valeur vous correspond-elle : la loyauté et l'honnêteté dans ses relations sont fondamentales pour elle.",c:"La confiance est pour elle le fondement de tout lien solide."},
+  {id:35,d:"B",t:"Vous reconnaissez-vous dans ce sens des responsabilités : elle se sent profondément responsable des personnes dont elle a la charge.",c:"Prendre soin des autres fait naturellement partie de qui elle est."},
+  {id:36,d:"B",t:"Cette posture vous parle-t-elle : le pardon et la bienveillance dans les relations comptent plus pour elle qu'avoir raison.",c:"Elle préfère préserver les liens plutôt que gagner les conflits."},
+  {id:37,d:"U",t:"Vous reconnaissez-vous dans cette sensibilité : les injustices sociales l'interpellent et elle ressent le besoin d'y contribuer à son niveau.",c:"L'équité et la justice sont des valeurs qui l'animent profondément."},
+  {id:38,d:"U",t:"Cette préoccupation vous correspond-elle : elle intègre une réflexion sur l'impact environnemental dans ses choix professionnels et personnels.",c:"La préservation du vivant fait partie de ses priorités."},
+  {id:39,d:"U",t:"Vous reconnaissez-vous dans cette vision : elle aspire à contribuer à un monde plus juste et plus inclusif, au-delà de son cercle proche.",c:"Une vision large du bien commun guide ses actions."},
+  {id:40,d:"U",t:"Ce trait vous parle-t-il : la sagesse et la compréhension des différentes cultures sont pour elle des richesses à cultiver.",c:"L'ouverture à l'autre est une valeur centrale dans sa façon d'être."},
+];
+
+var OQ=[
+  {id:1,d:"R",t:"Vous reconnaissez-vous dans ce profil : travailler avec ses mains, des outils ou des machines est plus naturel que de travailler sur des concepts.",o:["Oui, c'est mon mode naturel","Peu ou pas du tout"]},
+  {id:2,d:"R",t:"Ce comportement vous correspond-il : voir un résultat concret et visible à la fin d'une tâche vous procure une vraie satisfaction.",o:["Oui, c'est essentiel pour moi","Non, peu important"]},
+  {id:3,d:"R",t:"Vous reconnaissez-vous dans cette satisfaction : réparer, construire ou assembler des choses vous apporte un plaisir authentique.",o:["Oui, j'aime ça","Non, ce n'est pas mon monde"]},
+  {id:4,d:"R",t:"Ce cadre de travail vous correspond-il : vous êtes à l'aise dans des environnements physiques comme un atelier, un chantier ou le terrain.",o:["Tout à fait","Non, je préfère un bureau"]},
+  {id:5,d:"R",t:"Cette préférence vous parle-t-elle : des instructions précises et des tâches bien définies vous conviennent mieux que des situations ouvertes.",o:["Oui, je préfère la clarté","Non, j'aime l'ouverture"]},
+  {id:6,d:"R",t:"Vous reconnaissez-vous dans cet apprentissage : vous apprenez mieux en faisant qu'en lisant ou écoutant.",o:["Oui, je suis quelqu'un de pratique","Non, j'apprends autrement"]},
+  {id:7,d:"R",t:"Ces intérêts vous correspondent-ils : les activités sportives, artisanales ou techniques vous attirent naturellement.",o:["Oui, j'y suis attiré(e)","Non, peu d'attrait pour moi"]},
+  {id:8,d:"I",t:"Vous reconnaissez-vous dans cette approche : analyser en profondeur un problème avant de proposer une solution est votre façon naturelle de travailler.",o:["Oui, j'analyse toujours avant d'agir","Non, je préfère aller vite à l'action"]},
+  {id:9,d:"I",t:"Ce moteur vous parle-t-il : les questions complexes qui demandent de la réflexion vous attirent davantage que les tâches répétitives.",o:["Oui, c'est ce qui m'anime","Non, je préfère quelque chose de plus concret"]},
+  {id:10,d:"I",t:"Vous reconnaissez-vous dans cette curiosité : comprendre le pourquoi des choses est un besoin que vous ressentez régulièrement.",o:["Oui, je suis naturellement curieux(se)","Non, je m'intéresse surtout au comment"]},
+  {id:11,d:"I",t:"Ce comportement vous correspond-il : vous lisez, vous documentez et approfondissez vos connaissances de façon régulière.",o:["Oui, c'est une habitude","Non, j'apprends surtout sur le terrain"]},
+  {id:12,d:"I",t:"Cette façon de travailler vous parle-t-elle : vous préférez analyser un problème seul(e) plutôt que de chercher d'abord le consensus.",o:["Oui, j'aime travailler de manière autonome","Non, je préfère la concertation"]},
+  {id:13,d:"I",t:"Ces domaines vous correspondent-ils : les sujets scientifiques, technologiques ou analytiques vous passionnent.",o:["Oui, j'y suis attiré(e)","Non, d'autres domaines me parlent plus"]},
+  {id:14,d:"I",t:"Vous reconnaissez-vous dans cette démarche : formuler des hypothèses et les tester par l'analyse vous procure du plaisir.",o:["Oui, j'aime expérimenter et vérifier","Non, ce n'est pas ma façon de fonctionner"]},
+  {id:15,d:"Ar",t:"Vous reconnaissez-vous dans ce besoin : s'exprimer de manière créative dans votre travail est pour vous une nécessité.",o:["Oui, la créativité est centrale pour moi","Non, ce n'est pas indispensable"]},
+  {id:16,d:"Ar",t:"Ce ressenti vous correspond-il : les environnements trop structurés et rigides vous étouffent rapidement.",o:["Oui, j'ai besoin de liberté","Non, je m'adapte bien à la structure"]},
+  {id:17,d:"Ar",t:"Vous reconnaissez-vous dans cette sensibilité : l'esthétique, les formes, les couleurs ou les sons occupent une place dans votre quotidien.",o:["Oui, j'y suis sensible","Non, peu d'importance pour moi"]},
+  {id:18,d:"Ar",t:"Ce profil vous parle-t-il : inventer, imaginer et créer des choses originales vous attire davantage que suivre des procédures établies.",o:["Oui, j'aime l'originalité","Non, je préfère m'appuyer sur ce qui existe"]},
+  {id:19,d:"Ar",t:"Vous reconnaissez-vous dans ces centres d'intérêt : les arts, la communication visuelle, l'écriture ou la musique font partie de votre univers.",o:["Oui, ce sont des domaines qui me touchent","Non, peu d'intérêt"]},
+  {id:20,d:"Ar",t:"Cette aisance vous correspond-elle : vous vous sentez à l'aise dans l'ambiguïté et les situations sans réponse unique.",o:["Oui, cela ne me dérange pas","Non, je préfère les situations claires"]},
+  {id:21,d:"Ar",t:"Vous reconnaissez-vous dans cet atout : votre imagination et votre intuition sont des ressources que vous mobilisez souvent dans votre travail.",o:["Oui, ce sont mes forces","Non, je m'appuie plutôt sur la logique"]},
+  {id:22,d:"So",t:"Vous reconnaissez-vous dans ce moteur : aider et accompagner les autres dans leurs difficultés est ce qui vous motive le plus.",o:["Oui, c'est ma raison d'être","Non, ce n'est pas mon principal moteur"]},
+  {id:23,d:"So",t:"Ce contexte vous correspond-il : vous vous sentez pleinement dans votre élément quand vous travaillez en équipe ou en contact avec le public.",o:["Oui, j'ai besoin du contact humain","Non, je préfère travailler de façon plus indépendante"]},
+  {id:24,d:"So",t:"Vous reconnaissez-vous dans ces compétences : l'écoute, l'empathie et la communication sont des ressources que vous mobilisez naturellement.",o:["Oui, ce sont mes points forts","Non, je préfère d'autres approches"]},
+  {id:25,d:"So",t:"Ce rôle vous parle-t-il : enseigner, former et transmettre des savoirs ou des savoir-faire est une activité qui vous plaît.",o:["Oui, j'aime transmettre","Non, peu attirant pour moi"]},
+  {id:26,d:"So",t:"Vous reconnaissez-vous dans cet attrait : les domaines social, éducatif ou de soin vous attirent par leur dimension humaine.",o:["Oui, la dimension humaine est centrale","Non, d'autres aspects me motivent plus"]},
+  {id:27,d:"So",t:"Ce trait vous correspond-il : vous êtes naturellement attentif(ve) aux besoins des autres et cherchez à y répondre.",o:["Oui, c'est instinctif","Non, je dois faire un effort"]},
+  {id:28,d:"So",t:"Vous reconnaissez-vous dans cette compétence : résoudre des conflits, faciliter la communication et créer du lien est quelque chose que vous faites bien.",o:["Oui, c'est une force naturelle","Non, ce n'est pas mon registre"]},
+  {id:29,d:"E",t:"Vous reconnaissez-vous dans ce rôle : vous vous voyez facilement en position de leader, à convaincre et mobiliser les autres.",o:["Oui, c'est naturel pour moi","Non, je préfère un rôle différent"]},
+  {id:30,d:"E",t:"Ce rapport au risque vous correspond-il : une prise de risque calculée vous stimule plutôt qu'elle ne vous inquiète.",o:["Oui, j'aime le risque maîtrisé","Non, je préfère minimiser l'incertitude"]},
+  {id:31,d:"E",t:"Vous reconnaissez-vous dans ce plaisir : négocier, vendre et convaincre vous procurent de la satisfaction.",o:["Oui, j'aime convaincre","Non, ce n'est pas mon fort"]},
+  {id:32,d:"E",t:"Ce type d'aspiration vous parle-t-il : lancer des projets, des initiatives ou des entreprises fait partie de vos envies naturelles.",o:["Oui, j'ai l'âme entrepreneuriale","Non, je préfère contribuer à un projet existant"]},
+  {id:33,d:"E",t:"Vous reconnaissez-vous dans ce besoin : avoir de l'influence et un impact dans votre environnement est important pour vous.",o:["Oui, c'est fondamental","Non, peu important"]},
+  {id:34,d:"E",t:"Ces domaines vous correspondent-ils : la stratégie, le business et la croissance vous intéressent profondément.",o:["Oui, je suis attiré(e) par ces enjeux","Non, d'autres sujets m'intéressent davantage"]},
+  {id:35,d:"E",t:"Vous reconnaissez-vous dans cette aisance : prendre des décisions, même dans l'incertitude, vous convient.",o:["Oui, je décide avec assurance","Non, j'ai besoin de plus d'informations avant"]},
+  {id:36,d:"C",t:"Vous reconnaissez-vous dans cette efficacité : vous fonctionnez bien dans les environnements structurés avec des procédures claires.",o:["Oui, la structure m'aide","Non, trop de structure me bride"]},
+  {id:37,d:"C",t:"Ce profil vous correspond-il : organiser, classer et gérer des données en faisant attention aux détails vous convient.",o:["Oui, j'aime l'ordre et la précision","Non, ce n'est pas ma façon de travailler"]},
+  {id:38,d:"C",t:"Vous reconnaissez-vous dans cette aisance : la gestion administrative, comptable ou logistique ne vous dérange pas, vous y trouvez même du plaisir.",o:["Oui, j'y suis à l'aise","Non, peu d'attrait pour ces tâches"]},
+  {id:39,d:"C",t:"Ce besoin vous parle-t-il : un cadre de travail stable et bien défini vous convient mieux que des situations changeantes.",o:["Oui, je préfère la stabilité","Non, j'aime le changement"]},
+  {id:40,d:"C",t:"Vous reconnaissez-vous dans ce rapport aux règles : les respecter et veiller à ce que les choses soient en ordre est important pour vous.",o:["Oui, c'est une valeur","Non, je suis plus flexible"]},
+  {id:41,d:"C",t:"Ces qualités vous correspondent-elles : la précision, la fiabilité et la rigueur sont des atouts que vous cultivez.",o:["Oui, ce sont mes points forts","Non, je suis plus dans l'improvisation"]},
+  {id:42,d:"C",t:"Vous reconnaissez-vous dans ces rôles : appui, coordination ou support organisationnel sont des fonctions qui vous conviennent.",o:["Oui, j'aime ces rôles","Non, je préfère un rôle différent"]},
+];
+
+var SQ=[
+  {id:1,d:"EI",t:"Vous reconnaissez-vous dans ce mode de ressourcement : après une journée intense avec beaucoup d'interactions, être seul(e) dans un endroit calme vous régénère.",o:["Non, je préfère repartir avec des amis ou en groupe","Oui, j'ai besoin de solitude pour récupérer"]},
+  {id:2,d:"EI",t:"Ce comportement vous correspond-il : dans une réunion avec des inconnus, vous prenez la parole facilement et partagez vos idées naturellement.",o:["Oui, je parle facilement","Non, j'observe d'abord et interviens avec parcimonie"]},
+  {id:3,d:"EI",t:"Vous reconnaissez-vous dans cette source d'énergie : les échanges, le collectif et l'animation vous rechargent.",o:["Oui, les autres m'énergisent","Non, je me ressource plutôt dans le calme"]},
+  {id:4,d:"EI",t:"Ce réflexe vous parle-t-il : face à un problème, vous aimez en parler avec quelqu'un pour y voir plus clair avant de réfléchir seul(e).",o:["Oui, je verbalise pour penser","Non, je réfléchis d'abord en solo"]},
+  {id:5,d:"EI",t:"Vous reconnaissez-vous dans cette description : les autres vous perçoivent comme communicant(e), ouvert(e) et expressif(ve).",o:["Oui, c'est l'image que je donne","Non, je suis plutôt réservé(e) et sélectif(ve)"]},
+  {id:6,d:"EI",t:"Ce ressenti vous correspond-il : lors d'un événement réseau ou social, vous vous y sentez à l'aise et y trouvez de l'énergie.",o:["Oui, j'aime ces moments","Non, cela me demande un effort et je dois récupérer après"]},
+  {id:7,d:"SN",t:"Vous reconnaissez-vous dans cette façon d'apprendre : les exemples concrets, les cas pratiques et les situations tangibles vous parlent mieux que les concepts abstraits.",o:["Oui, je suis ancré(e) dans le concret","Non, je pars plutôt des principes et concepts"]},
+  {id:8,d:"SN",t:"Cette confiance vous correspond-elle : vous faites davantage confiance à votre expérience et aux faits observables qu'à votre intuition.",o:["Oui, je m'appuie sur les faits","Non, mon intuition compte beaucoup"]},
+  {id:9,d:"SN",t:"Vous reconnaissez-vous dans cette aisance : les tâches précises et bien définies vous conviennent mieux que les projets ouverts.",o:["Oui, la clarté me convient mieux","Non, j'aime explorer librement"]},
+  {id:10,d:"SN",t:"Ce mode mémoriel vous parle-t-il : vous vous souvenez mieux des détails et des faits précis que des impressions générales.",o:["Oui, je retiens les détails","Non, je retiens plutôt le sens et les idées globales"]},
+  {id:11,d:"SN",t:"Vous reconnaissez-vous dans cette façon d'avancer : vous partez de ce qui existe et vous appuyez sur le concret pour progresser.",o:["Oui, je pars de l'existant","Non, je pars de la vision et remonte au concret"]},
+  {id:12,d:"SN",t:"Cette attraction vous correspond-elle : vous êtes davantage attiré(e) par le présent et l'action immédiate que par les possibilités futures.",o:["Oui, j'aime agir maintenant","Non, les possibilités futures m'attirent davantage"]},
+  {id:13,d:"TF",t:"Vous reconnaissez-vous dans ce processus de décision : pour les choix importants, vous vous fiez surtout à l'analyse logique et aux faits.",o:["Oui, je raisonne avant tout","Non, mes valeurs et l'impact humain comptent autant"]},
+  {id:14,d:"TF",t:"Cette préoccupation vous parle-t-elle : dans un désaccord professionnel, vous cherchez surtout la solution la plus juste et efficace.",o:["Oui, j'optimise la solution","Non, je veille à préserver la relation avant tout"]},
+  {id:15,d:"TF",t:"Vous reconnaissez-vous dans ces compliments : on vous valorise souvent pour votre objectivité, votre rigueur et votre esprit analytique.",o:["Oui, c'est l'image que j'ai","Non, on me reconnaît plutôt pour mon empathie et ma bienveillance"]},
+  {id:16,d:"TF",t:"Ce réflexe vous correspond-il : quand quelqu'un vous présente une idée, vous en évaluez d'abord la logique et les points faibles.",o:["Oui, j'analyse en premier","Non, je m'intéresse d'abord à l'enthousiasme et à l'intention"]},
+  {id:17,d:"TF",t:"Vous reconnaissez-vous dans ce critère : une bonne décision doit avant tout être rationnelle et reposer sur des critères objectifs.",o:["Oui, la rationalité prime","Non, la dimension humaine doit être intégrée"]},
+  {id:18,d:"TF",t:"Ce contexte vous parle-t-il : vous vous sentez plus efficace quand vous pouvez raisonner sans biais émotionnel.",o:["Oui, l'objectivité m'aide","Non, considérer l'humain est aussi une forme d'efficacité"]},
+  {id:19,d:"JP",t:"Vous reconnaissez-vous dans cette organisation : votre agenda et votre espace de travail sont plutôt planifiés et structurés.",o:["Oui, j'organise et je planifie","Non, je fonctionne de façon plus souple et flexible"]},
+  {id:20,d:"JP",t:"Ce mode de travail vous correspond-il : vous préférez établir un plan précis et vous y tenir plutôt qu'avancer au fil des événements.",o:["Oui, j'aime avoir un plan","Non, je m'adapte au fur et à mesure"]},
+  {id:21,d:"JP",t:"Ce ressenti vous parle-t-il : les décisions non prises et les situations laissées ouvertes vous mettent mal à l'aise.",o:["Oui, j'ai besoin de clore","Non, garder des options ouvertes me convient"]},
+  {id:22,d:"JP",t:"Vous reconnaissez-vous dans cette façon de travailler : vous préférez terminer une tâche avant d'en commencer une autre.",o:["Oui, je finis ce que je commence","Non, je travaille souvent sur plusieurs choses en parallèle"]},
+  {id:23,d:"JP",t:"Ce rapport à l'imprévu vous correspond-il : les imprévus dans votre emploi du temps vous perturbent et vous réorganisez vite.",o:["Oui, l'imprévu me déstabilise","Non, je m'adapte naturellement"]},
+  {id:24,d:"JP",t:"Vous reconnaissez-vous dans cette posture : vous êtes ponctuel(le), vous anticipez et préparez les choses à l'avance.",o:["Oui, j'anticipe toujours","Non, je suis plutôt spontané(e) et je réagis au moment"]},
+  {id:25,d:"AT",t:"Vous reconnaissez-vous dans cette résilience : après un échec ou une erreur, vous tirez les leçons et passez à autre chose assez facilement.",o:["Oui, je tourne la page assez vite","Non, j'y reviens souvent et j'ai du mal à lâcher"]},
+  {id:26,d:"AT",t:"Ce niveau de confiance vous correspond-il : votre confiance en vous est généralement stable et peu dépendante du regard des autres.",o:["Oui, je suis assez ancré(e)","Non, elle varie selon les retours et l'ambiance"]},
+  {id:27,d:"AT",t:"Vous reconnaissez-vous dans cette réaction : face à une critique sur votre travail, vous l'écoutez calmement avant de décider si vous l'intégrez.",o:["Oui, je reste serein(e)","Non, je suis d'abord affecté(e) avant de pouvoir répondre"]},
+  {id:28,d:"AT",t:"Ce rapport au stress vous parle-t-il : votre niveau de stress au travail est généralement bas et vous vous sentez ancré(e) dans vos capacités.",o:["Oui, je gère bien le stress","Non, je suis sensible aux enjeux et aux attentes"]},
+  {id:29,d:"AT",t:"Vous reconnaissez-vous dans cette motivation : vous cherchez à vous améliorer par choix libre, pas par peur de ne pas être à la hauteur.",o:["Oui, c'est un choix personnel","Non, je ressens un besoin de faire mieux pour être à la hauteur"]},
+  {id:30,d:"AT",t:"Ce mode décisionnel vous correspond-il : vous prenez vos décisions avec assurance, même si vous n'avez pas toutes les informations.",o:["Oui, je décide avec confiance","Non, j'ai besoin de me sentir sûr(e) avant d'agir"]},
+];
+
+
+// ── VERSION BOS (jeunes de la 3e à ~21 ans, tutoiement) ──
+// Mêmes id et mêmes dimensions que la version BC : calculs identiques.
+
+var VQ_BOS=[
+  {id:1,d:"A",t:"Pour un devoir, un exposé ou un projet, tu aimes t'organiser à ta façon, sans qu'on te dise comment faire.",c:"Avoir le choix de ta méthode compte pour toi."},
+  {id:2,d:"A",t:"Même quand une méthode marche bien, tu as envie d'essayer d'autres façons de faire.",c:"Tu es curieux(se) et tu aimes tester."},
+  {id:3,d:"A",t:"Inventer, imaginer ou proposer des idées nouvelles te fait vraiment plaisir.",c:"Tu aimes créer quelque chose qui vient de toi."},
+  {id:4,d:"A",t:"Tu préfères te fixer tes propres objectifs plutôt que suivre ceux qu'on choisit pour toi.",c:"Décider par toi-même te motive."},
+  {id:5,d:"S",t:"Quand un imprévu arrive, tu le trouves plutôt amusant que stressant.",c:"Les surprises te donnent de l'énergie."},
+  {id:6,d:"S",t:"Tu as besoin de nouveauté : nouvelles activités, nouveaux lieux, nouvelles rencontres.",c:"La routine t'ennuie vite."},
+  {id:7,d:"S",t:"Tu préfères un projet difficile et un peu risqué à une tâche facile que tu connais déjà.",c:"Les défis te motivent plus que le confort."},
+  {id:8,d:"S",t:"Tu as besoin que ta vie bouge et évolue.",c:"Rester trop longtemps sans changement te pèse."},
+  {id:9,d:"H",t:"Prendre du temps pour toi et pour ce qui te fait plaisir, c'est important.",c:"Tu ne veux pas tout sacrifier pour les résultats."},
+  {id:10,d:"H",t:"Tu cherches à trouver du plaisir même dans les choses de tous les jours.",c:"Profiter du moment présent compte pour toi."},
+  {id:11,d:"H",t:"Te sentir bien là où tu es (en cours, dans une équipe, au travail) compte autant pour toi que les résultats.",c:"L'ambiance joue beaucoup sur ta motivation."},
+  {id:12,d:"H",t:"Tu penses qu'il faut profiter de la vie maintenant, sans tout remettre à plus tard.",c:"Savourer ce que tu vis est important pour toi."},
+  {id:13,d:"R",t:"Tu aimes montrer ce que tu sais faire et que les autres le reconnaissent.",c:"Être reconnu(e) pour tes réussites te motive."},
+  {id:14,d:"R",t:"Tu te fixes des objectifs élevés et tu veux toujours progresser.",c:"Tu es exigeant(e) avec toi-même."},
+  {id:15,d:"R",t:"Réussir ce que tu entreprends et être vu(e) comme quelqu'un de compétent est très important pour toi.",c:"Bien faire les choses fait partie de qui tu es."},
+  {id:16,d:"R",t:"Tu aimes te lancer des défis difficiles pour ressentir la fierté de les réussir.",c:"Réussir quelque chose de dur te donne confiance en toi."},
+  {id:17,d:"P",t:"Dans un groupe, tu es à l'aise pour prendre les décisions et orienter les autres.",c:"Prendre la tête du groupe te vient naturellement."},
+  {id:18,d:"P",t:"Être reconnu(e) comme quelqu'un d'important, dont l'avis compte, te plaît.",c:"Avoir une place reconnue a de la valeur pour toi."},
+  {id:19,d:"P",t:"Tu aimes avoir de l'influence sur ce qui se passe autour de toi.",c:"Peser dans les décisions te motive."},
+  {id:20,d:"P",t:"Être responsable d'un groupe (capitaine, délégué(e), chef de projet) t'attire.",c:"Diriger et organiser les autres te plaît."},
+  {id:21,d:"SE",t:"Tu as besoin de savoir à l'avance ce qui va se passer pour être à l'aise.",c:"Trop d'incertitude te fatigue."},
+  {id:22,d:"SE",t:"Protéger les personnes qui te sont proches est une priorité pour toi.",c:"Prendre soin des tiens passe avant tout."},
+  {id:23,d:"SE",t:"Tu te sens mieux quand les règles et l'organisation sont claires.",c:"Un cadre bien défini t'aide à donner le meilleur de toi."},
+  {id:24,d:"SE",t:"Tu préfères prévoir et anticiper plutôt qu'improviser au dernier moment.",c:"Être prêt(e) à l'avance te rassure."},
+  {id:25,d:"C",t:"Tu respectes les règles, même quand ça te demande des efforts.",c:"Pour toi, les règles communes méritent d'être suivies."},
+  {id:26,d:"C",t:"Tu fais attention à ne pas gêner le groupe par un comportement impulsif.",c:"Le bon fonctionnement du groupe passe avant tes envies du moment."},
+  {id:27,d:"C",t:"Trouver ta place dans un groupe et t'y sentir intégré(e) compte beaucoup pour toi.",c:"Tu adaptes ton comportement pour que ça se passe bien avec les autres."},
+  {id:28,d:"C",t:"Tenir tes engagements et faire ce que tu as promis, c'est non négociable.",c:"Ta parole a de la valeur."},
+  {id:29,d:"T",t:"Tu accordes de l'importance aux habitudes et traditions qui ont fait leurs preuves (en famille, dans ton club, dans ta culture).",c:"Tu respectes ce qu'on t'a transmis."},
+  {id:30,d:"T",t:"Tu es attaché(e) à tes racines : ta famille, ta région, ton histoire.",c:"D'où tu viens fait partie de qui tu es."},
+  {id:31,d:"T",t:"Tu préfères que les choses changent petit à petit plutôt que tout d'un coup.",c:"Avancer étape par étape te paraît plus sage."},
+  {id:32,d:"T",t:"Rester simple et modeste, sans chercher à être au centre de l'attention, te correspond.",c:"Tu n'as pas besoin d'être sous les projecteurs pour être fier(ère) de toi."},
+  {id:33,d:"B",t:"Aider tes amis, ta famille ou tes camarades te fait vraiment du bien.",c:"Tu fais attention à ce dont les autres ont besoin."},
+  {id:34,d:"B",t:"La loyauté et l'honnêteté sont essentielles dans tes relations.",c:"La confiance est la base de tes liens."},
+  {id:35,d:"B",t:"Tu te sens responsable des personnes qui comptent sur toi (frère ou sœur, coéquipiers, amis).",c:"Prendre soin des autres fait partie de toi."},
+  {id:36,d:"B",t:"Dans une dispute, préserver la relation compte plus pour toi qu'avoir raison.",c:"Tu préfères garder le lien que gagner le conflit."},
+  {id:37,d:"U",t:"Les injustices te révoltent et tu as envie d'agir, même à ton niveau.",c:"L'égalité et la justice comptent beaucoup pour toi."},
+  {id:38,d:"U",t:"Tu penses à l'impact sur l'environnement dans tes choix (achats, transports, gaspillage).",c:"Protéger la planète fait partie de tes priorités."},
+  {id:39,d:"U",t:"Tu as envie de contribuer à un monde plus juste, pas seulement pour toi et tes proches.",c:"Le bien commun guide tes choix."},
+  {id:40,d:"U",t:"Découvrir d'autres cultures et d'autres façons de penser t'intéresse vraiment.",c:"L'ouverture aux autres est importante pour toi."},
+];
+
+var OQ_BOS=[
+  {id:1,d:"R",t:"Tu préfères faire des choses avec tes mains (bricoler, réparer, cuisiner, construire) plutôt que réfléchir sur des idées.",o:["Oui, c'est tout moi","Pas vraiment"]},
+  {id:2,d:"R",t:"Voir un résultat concret à la fin de ce que tu fais (un objet fini, une réparation qui marche) te rend vraiment satisfait(e).",o:["Oui, ça compte beaucoup","Non, peu important pour moi"]},
+  {id:3,d:"R",t:"Réparer, construire ou assembler quelque chose te fait plaisir.",o:["Oui, j'adore ça","Non, ça ne m'attire pas"]},
+  {id:4,d:"R",t:"Tu te sentirais bien dans un atelier, sur un chantier ou en extérieur plutôt que dans un bureau.",o:["Oui, tout à fait","Non, je préfère un bureau ou une salle"]},
+  {id:5,d:"R",t:"Tu préfères des consignes précises et des tâches bien définies plutôt que des sujets très ouverts.",o:["Oui, j'aime quand c'est clair","Non, j'aime quand c'est ouvert"]},
+  {id:6,d:"R",t:"Tu apprends mieux en faisant (TP, stage, essais) qu'en lisant ou en écoutant un cours.",o:["Oui, j'apprends en pratiquant","Non, j'apprends autrement"]},
+  {id:7,d:"R",t:"Le sport, les activités manuelles ou techniques t'attirent naturellement.",o:["Oui, ça m'attire","Non, pas vraiment"]},
+  {id:8,d:"I",t:"Avant d'agir, tu aimes bien comprendre un problème en profondeur.",o:["Oui, j'analyse d'abord","Non, je préfère passer vite à l'action"]},
+  {id:9,d:"I",t:"Les questions compliquées qui demandent de réfléchir t'intéressent plus que les exercices répétitifs.",o:["Oui, ça me stimule","Non, je préfère quelque chose de plus concret"]},
+  {id:10,d:"I",t:"Tu te demandes souvent pourquoi les choses fonctionnent comme elles fonctionnent.",o:["Oui, je suis curieux(se)","Non, je m'intéresse surtout à comment m'en servir"]},
+  {id:11,d:"I",t:"Tu cherches des informations par toi-même (vidéos, articles, livres, documentaires) pour en apprendre plus sur un sujet.",o:["Oui, souvent","Non, rarement"]},
+  {id:12,d:"I",t:"Face à un problème, tu préfères chercher seul(e) la solution plutôt que demander tout de suite l'avis des autres.",o:["Oui, j'aime chercher seul(e)","Non, je préfère en discuter"]},
+  {id:13,d:"I",t:"Les sciences, les technologies ou les sujets où il faut analyser te passionnent.",o:["Oui, ça m'attire","Non, d'autres domaines me parlent plus"]},
+  {id:14,d:"I",t:"Faire des hypothèses puis vérifier si tu avais raison (expériences, enquêtes, calculs) te plaît.",o:["Oui, j'aime vérifier","Non, ce n'est pas ma façon de faire"]},
+  {id:15,d:"Ar",t:"Pouvoir être créatif(ve) dans ce que tu fais est un vrai besoin pour toi.",o:["Oui, c'est essentiel","Non, ce n'est pas indispensable"]},
+  {id:16,d:"Ar",t:"Quand tout est trop cadré et imposé, tu te sens vite à l'étroit.",o:["Oui, j'ai besoin de liberté","Non, le cadre ne me gêne pas"]},
+  {id:17,d:"Ar",t:"Tu es sensible à ce qui est beau : les formes, les couleurs, la musique, le style.",o:["Oui, beaucoup","Non, peu"]},
+  {id:18,d:"Ar",t:"Inventer et créer quelque chose d'original t'attire plus que suivre une méthode déjà toute faite.",o:["Oui, j'aime l'originalité","Non, je préfère m'appuyer sur ce qui existe"]},
+  {id:19,d:"Ar",t:"Le dessin, la musique, l'écriture, la photo, la vidéo ou le théâtre font partie de ton univers.",o:["Oui, ça me parle","Non, peu d'intérêt"]},
+  {id:20,d:"Ar",t:"Une question qui n'a pas une seule bonne réponse ne te dérange pas, au contraire.",o:["Oui, ça me va bien","Non, je préfère une réponse claire"]},
+  {id:21,d:"Ar",t:"Tu utilises souvent ton imagination et ton intuition pour trouver des idées.",o:["Oui, ce sont mes forces","Non, je m'appuie plutôt sur la logique"]},
+  {id:22,d:"So",t:"Aider les autres quand ils ont des difficultés est ce qui te motive le plus.",o:["Oui, c'est ce qui me fait avancer","Non, ce n'est pas ma première motivation"]},
+  {id:23,d:"So",t:"Tu te sens bien quand tu travailles en équipe ou au contact des gens.",o:["Oui, j'ai besoin des autres","Non, je préfère travailler de mon côté"]},
+  {id:24,d:"So",t:"Écouter, comprendre ce que ressentent les autres et bien communiquer, ça te vient naturellement.",o:["Oui, ce sont mes points forts","Non, pas tellement"]},
+  {id:25,d:"So",t:"Expliquer quelque chose à quelqu'un ou l'aider à apprendre (un camarade, un plus jeune) te plaît.",o:["Oui, j'aime transmettre","Non, ça ne m'attire pas"]},
+  {id:26,d:"So",t:"Les métiers où l'on s'occupe des autres (éducation, santé, social, animation) t'attirent.",o:["Oui, l'humain est central pour moi","Non, d'autres choses me motivent plus"]},
+  {id:27,d:"So",t:"Tu remarques facilement quand quelqu'un ne va pas bien et tu as envie de l'aider.",o:["Oui, c'est spontané","Non, je dois faire un effort"]},
+  {id:28,d:"So",t:"Quand des amis se disputent, tu arrives souvent à calmer les choses et à les réconcilier.",o:["Oui, je sais faire ça","Non, ce n'est pas mon rôle habituel"]},
+  {id:29,d:"E",t:"Tu te vois bien en chef de groupe, à motiver et entraîner les autres.",o:["Oui, c'est naturel pour moi","Non, je préfère un autre rôle"]},
+  {id:30,d:"E",t:"Prendre un risque, si tu as bien réfléchi avant, te motive plutôt que te faire peur.",o:["Oui, ça me stimule","Non, je préfère éviter l'incertitude"]},
+  {id:31,d:"E",t:"Convaincre les autres, négocier ou vendre quelque chose te plaît.",o:["Oui, j'aime convaincre","Non, ce n'est pas mon point fort"]},
+  {id:32,d:"E",t:"Lancer tes propres projets (une association, un événement, une petite activité, une entreprise un jour) te donne envie.",o:["Oui, j'ai l'esprit d'entreprendre","Non, je préfère participer au projet de quelqu'un"]},
+  {id:33,d:"E",t:"Avoir un impact et faire bouger les choses autour de toi est important.",o:["Oui, c'est essentiel","Non, peu important"]},
+  {id:34,d:"E",t:"Le commerce, la gestion d'entreprise ou la stratégie t'intéressent.",o:["Oui, ça m'attire","Non, d'autres sujets m'intéressent plus"]},
+  {id:35,d:"E",t:"Prendre une décision, même sans être sûr(e) à 100 %, ne te bloque pas.",o:["Oui, je décide facilement","Non, j'ai besoin d'en savoir plus avant"]},
+  {id:36,d:"C",t:"Tu travailles bien quand tout est organisé et que tu sais exactement ce qu'il faut faire.",o:["Oui, l'organisation m'aide","Non, trop de cadre me freine"]},
+  {id:37,d:"C",t:"Ranger, classer, trier des informations en faisant attention aux détails te convient.",o:["Oui, j'aime l'ordre et la précision","Non, ce n'est pas ma façon de faire"]},
+  {id:38,d:"C",t:"Les chiffres, les tableaux, les plannings ou la gestion d'un budget ne te font pas peur, et peuvent même te plaire.",o:["Oui, je suis à l'aise","Non, ça ne m'attire pas"]},
+  {id:39,d:"C",t:"Un cadre stable, où tu sais à quoi t'attendre, te convient mieux que des changements fréquents.",o:["Oui, je préfère la stabilité","Non, j'aime le changement"]},
+  {id:40,d:"C",t:"Respecter les règles et veiller à ce que tout soit en ordre est important pour toi.",o:["Oui, c'est important","Non, je suis plus souple"]},
+  {id:41,d:"C",t:"On peut compter sur toi : tu es précis(e), sérieux(se) et rigoureux(se).",o:["Oui, ce sont mes points forts","Non, je suis plutôt dans l'improvisation"]},
+  {id:42,d:"C",t:"Organiser, coordonner ou aider les autres à s'organiser (le planning d'un projet, d'un événement) te plaît.",o:["Oui, j'aime ce rôle","Non, je préfère un autre rôle"]},
+];
+
+var SQ_BOS=[
+  {id:1,d:"EI",t:"Après une journée chargée (cours, stage, activités), qu'est-ce qui te fait le plus de bien ?",o:["Retrouver des amis ou du monde","Être seul(e) au calme"]},
+  {id:2,d:"EI",t:"Dans un groupe où tu ne connais personne, tu prends la parole facilement.",o:["Oui, je parle facilement","Non, j'observe d'abord avant de parler"]},
+  {id:3,d:"EI",t:"Être avec les autres (sorties, activités de groupe) te donne de l'énergie.",o:["Oui, les autres me rechargent","Non, je me ressource plutôt au calme"]},
+  {id:4,d:"EI",t:"Quand tu as un problème, tu as besoin d'en parler à quelqu'un pour y voir plus clair.",o:["Oui, parler m'aide à réfléchir","Non, je réfléchis d'abord seul(e)"]},
+  {id:5,d:"EI",t:"Les autres te voient comme quelqu'un d'ouvert, qui parle facilement.",o:["Oui, c'est l'image que je donne","Non, on me voit plutôt comme réservé(e)"]},
+  {id:6,d:"EI",t:"Dans une fête ou une soirée avec beaucoup de monde, tu es à l'aise.",o:["Oui, j'aime ces moments","Non, ça me fatigue et j'ai besoin de récupérer après"]},
+  {id:7,d:"SN",t:"Pour comprendre une leçon, tu as besoin d'exemples concrets plutôt que d'explications théoriques.",o:["Oui, j'ai besoin du concret","Non, je comprends bien les idées générales"]},
+  {id:8,d:"SN",t:"Tu fais plus confiance à ce que tu as vu et vécu qu'à ton intuition.",o:["Oui, je me fie aux faits","Non, mon intuition compte beaucoup"]},
+  {id:9,d:"SN",t:"Tu préfères un exercice avec des consignes précises à un sujet libre.",o:["Oui, je préfère quand c'est précis","Non, j'aime explorer librement"]},
+  {id:10,d:"SN",t:"Tu te souviens plus facilement des détails précis que de l'idée générale.",o:["Oui, je retiens les détails","Non, je retiens surtout l'idée générale"]},
+  {id:11,d:"SN",t:"Pour avancer sur un projet, tu pars de ce qui existe déjà et tu avances étape par étape.",o:["Oui, je pars du concret","Non, je pars d'une idée d'ensemble"]},
+  {id:12,d:"SN",t:"Ce qui se passe maintenant t'intéresse plus que ce qui pourrait arriver plus tard.",o:["Oui, je vis dans le présent","Non, j'aime imaginer l'avenir"]},
+  {id:13,d:"TF",t:"Pour une décision importante (choix d'option, d'orientation), tu te fies surtout à la logique et aux faits.",o:["Oui, je raisonne avant tout","Non, ce que je ressens et l'avis des autres comptent autant"]},
+  {id:14,d:"TF",t:"Dans un désaccord (travail de groupe, équipe), tu cherches d'abord la solution la plus juste et efficace.",o:["Oui, je cherche la meilleure solution","Non, je veille d'abord à ce que personne ne soit blessé"]},
+  {id:15,d:"TF",t:"On te dit souvent que tu es logique, objectif(ve), que tu analyses bien.",o:["Oui, c'est ce qu'on me dit","Non, on me dit plutôt que je suis à l'écoute et attentionné(e)"]},
+  {id:16,d:"TF",t:"Quand quelqu'un te présente une idée, tu repères d'abord ce qui ne marche pas.",o:["Oui, j'analyse d'abord","Non, je regarde d'abord l'envie et l'intention de la personne"]},
+  {id:17,d:"TF",t:"Pour toi, une bonne décision doit surtout être logique et juste pour tout le monde.",o:["Oui, la logique d'abord","Non, il faut aussi penser à ce que vivent les gens"]},
+  {id:18,d:"TF",t:"Tu es plus efficace quand tu laisses tes émotions de côté.",o:["Oui, ça m'aide","Non, mes émotions m'aident aussi"]},
+  {id:19,d:"JP",t:"Ton agenda, ton bureau ou tes affaires sont plutôt bien rangés et organisés.",o:["Oui, j'organise et je planifie","Non, je fonctionne de façon plus souple"]},
+  {id:20,d:"JP",t:"Pour réviser ou mener un projet, tu préfères faire un plan et t'y tenir.",o:["Oui, j'aime avoir un plan","Non, j'avance au fur et à mesure"]},
+  {id:21,d:"JP",t:"Quand une décision n'est pas encore prise, ça te met mal à l'aise.",o:["Oui, j'ai besoin que ce soit réglé","Non, garder plusieurs options me convient"]},
+  {id:22,d:"JP",t:"Tu préfères finir une tâche avant d'en commencer une autre.",o:["Oui, je finis ce que je commence","Non, je fais souvent plusieurs choses en même temps"]},
+  {id:23,d:"JP",t:"Quand ton programme change à la dernière minute, ça te perturbe.",o:["Oui, ça me déstabilise","Non, je m'adapte facilement"]},
+  {id:24,d:"JP",t:"Tu es à l'heure et tu prépares tes affaires ou ton travail à l'avance.",o:["Oui, j'anticipe","Non, je fais plutôt au dernier moment"]},
+  {id:25,d:"AT",t:"Après une mauvaise note ou un échec, tu passes assez vite à autre chose.",o:["Oui, je tourne la page assez vite","Non, j'y repense souvent"]},
+  {id:26,d:"AT",t:"Ta confiance en toi reste plutôt stable, même quand les autres te jugent.",o:["Oui, je suis assez sûr(e) de moi","Non, elle dépend beaucoup de ce qu'on me dit"]},
+  {id:27,d:"AT",t:"Quand on critique ton travail, tu écoutes calmement avant de décider si c'est juste.",o:["Oui, je reste calme","Non, ça me touche d'abord avant que je puisse répondre"]},
+  {id:28,d:"AT",t:"Avant un contrôle, un examen ou un entretien, tu restes plutôt calme.",o:["Oui, je gère bien le stress","Non, je stresse facilement"]},
+  {id:29,d:"AT",t:"Quand tu cherches à t'améliorer, c'est parce que tu en as envie, pas par peur de décevoir.",o:["Oui, c'est mon choix","Non, j'ai peur de ne pas être à la hauteur"]},
+  {id:30,d:"AT",t:"Tu fais tes choix avec assurance, même sans avoir toutes les informations.",o:["Oui, je décide avec confiance","Non, j'ai besoin d'être sûr(e) avant d'agir"]},
+];
+
+var VM_BOS={
+  "A":{l:"Autonomie",d:"Tu as besoin de penser et d'agir par toi-même, d'être curieux(se) et de créer."},
+  "S":{l:"Stimulation",d:"Tu as besoin de nouveauté, de défis et d'expériences qui te donnent de l'énergie."},
+  "H":{l:"Hédonisme",d:"Prendre du plaisir et te sentir bien dans ce que tu fais compte beaucoup pour toi."},
+  "R":{l:"Réussite",d:"Tu as envie de réussir, de progresser et que tes efforts soient reconnus."},
+  "P":{l:"Pouvoir",d:"Tu aimes avoir de l'influence, prendre des responsabilités et compter dans un groupe."},
+  "SE":{l:"Sécurité",d:"Tu as besoin de stabilité, de repères clairs et de te sentir en sécurité."},
+  "C":{l:"Conformité",d:"Respecter les règles, tenir tes engagements et bien t'intégrer au groupe est important pour toi."},
+  "T":{l:"Tradition",d:"Tu es attaché(e) à tes racines et à ce qu'on t'a transmis, et tu préfères les changements en douceur."},
+  "B":{l:"Bienveillance",d:"Tu prends soin des personnes proches de toi, et la confiance compte énormément."},
+  "U":{l:"Universalisme",d:"La justice, le respect de chacun et la protection de la planète te tiennent à cœur."},
+};
+
+var OM_BOS={
+  "R":{l:"Réaliste",e:"🔧",d:"Tu aimes le concret : fabriquer, réparer, bouger, voir le résultat de ce que tu fais."},
+  "I":{l:"Investigateur",e:"🔬",d:"Tu aimes comprendre, chercher, analyser et aller au fond des choses."},
+  "Ar":{l:"Artistique",e:"🎨",d:"Tu as besoin de créer, d'imaginer et d'exprimer qui tu es, avec de la liberté."},
+  "So":{l:"Social",e:"🤝",d:"Tu aimes être avec les autres, les écouter, les aider et leur transmettre."},
+  "E":{l:"Entrepreneur",e:"🚀",d:"Tu aimes convaincre, décider, lancer des projets et faire bouger les choses."},
+  "C":{l:"Conventionnel",e:"📋",d:"Tu aimes quand tout est organisé, précis et fiable, et on peut compter sur toi."},
+};
+
+var MBTI_BOS={
+  "INTJ":{n:"L'Architecte",d:"Tu as une vision claire de ce que tu veux et tu aimes faire des plans pour y arriver. Tu réfléchis par toi-même et tu vas au bout de tes idées."},
+  "INTP":{n:"Le Logicien",d:"Tu es curieux(se) de tout et tu aimes comprendre comment les choses fonctionnent. Tu poses beaucoup de questions et tu trouves des solutions originales."},
+  "ENTJ":{n:"Le Commandant",d:"Tu aimes organiser, décider et entraîner les autres vers un objectif. Tu as de l'énergie et de l'ambition."},
+  "ENTP":{n:"Le Débatteur",d:"Tu as l'esprit vif et plein d'idées. Tu aimes discuter, remettre en question ce qui semble évident et voir les choses autrement."},
+  "INFJ":{n:"L'Idéaliste",d:"Tu as des convictions fortes et tu comprends bien ce que ressentent les autres. Tu as envie de faire des choses qui ont du sens."},
+  "INFP":{n:"Le Médiateur",d:"Tes valeurs comptent beaucoup pour toi. Tu as besoin que ce que tu fais ait du sens et te ressemble."},
+  "ENFJ":{n:"Le Protagoniste",d:"Tu sais motiver et encourager les autres. Tu aimes aider chacun à donner le meilleur de lui-même."},
+  "ENFP":{n:"Le Catalyseur",d:"Enthousiaste et plein(e) d'idées, tu vois des possibilités partout. Ton énergie donne envie aux autres de se lancer."},
+  "ISTJ":{n:"Le Logisticien",d:"Sérieux(se) et fiable, tu aimes faire les choses bien et dans l'ordre. On peut compter sur toi."},
+  "ISFJ":{n:"Le Gardien",d:"Attentionné(e) et dévoué(e), tu prends soin des autres, souvent discrètement."},
+  "ESTJ":{n:"Le Directeur",d:"Tu aimes que les choses soient organisées et qu'elles avancent. Tu sais prendre les choses en main."},
+  "ESFJ":{n:"Le Consul",d:"Sociable et attentif(ve), tu crées une bonne ambiance et tu veilles à ce que chacun se sente bien."},
+  "ISTP":{n:"Le Virtuose",d:"Pratique et curieux(se), tu aimes comprendre comment les choses marchent et trouver des solutions concrètes."},
+  "ISFP":{n:"L'Explorateur",d:"Sensible et spontané(e), tu vis l'instant présent et tu aimes exprimer qui tu es à ta manière."},
+  "ESTP":{n:"L'Entrepreneur",d:"Énergique et dans l'action, tu aimes les défis concrets et tu réagis vite."},
+  "ESFP":{n:"L'Animateur",d:"Spontané(e) et joyeux(se), tu mets de la vie autour de toi et tu aimes partager de bons moments."},
+};
+
+// ═══════════════════════════════════════════════════════════════
+// RELIANCE® Tests — v5 (BC + BOS) — 05/11/2026
+// Accès aux données uniquement via fonctions sécurisées Supabase (RPC)
+// ═══════════════════════════════════════════════════════════════
+
+var TM={
+  "valeurs":{id:"valeurs",title:"Boussole de Valeurs RELIANCE®",sub:"Valeurs fondamentales",icon:"🧭",ic:"ico-v",
+    desc:"Identifiez vos valeurs profondes qui guident vos décisions.",
+    descBos:"Découvre les valeurs qui comptent le plus pour toi et qui guident tes choix.",
+    duree:"12 min",nb:"40 questions",skipable:false},
+  "orient":{id:"orient",title:"Orientation Professionnelle RELIANCE®",sub:"Codes RIASEC & métiers",icon:"🎯",ic:"ico-o",
+    desc:"Découvrez vos orientations naturelles et vos environnements professionnels.",
+    descBos:"Découvre ce qui t'attire naturellement et les univers de métiers qui te correspondent.",
+    duree:"10 min",nb:"42 questions",skipable:true},
+  "signat":{id:"signat",title:"Signature Comportementale RELIANCE®",sub:"Profil de personnalité",icon:"✶",ic:"ico-s",
+    desc:"Explorez votre manière naturelle de percevoir et d'interagir.",
+    descBos:"Découvre ta façon naturelle de réagir, de décider et d'être avec les autres.",
+    duree:"15 min",nb:"30 questions",skipable:true},
+};
+var DEMO_CODES={
+  "DEMO-2024":{code:"DEMO-2024",clientName:"Client Démo",parcours:"bc"},
+  "DEMO-BOS":{code:"DEMO-BOS",clientName:"Jeune Démo",parcours:"bos"}
+};
+var RIASEC_URL="http://deporientation.free.fr/RechercheRIASEC-ROME/Recherche-ROME-RIASEC_002.php";
+
+var S={};
+function resetS(){S={user:null,role:null,code:null,auth:null,parcours:'bc',test:null,q:0,answers:{},results:{},saveOk:{},skips:4,skipped:{},consented:false};}
+resetS();
+
+// ── Outils parcours ──
+function isBos(p){return (p||S.parcours)==='bos';}
+function T(bc,bos,p){return isBos(p)?bos:bc;}
+function vm(p){return isBos(p)?VM_BOS:VM;}
+function om(p){return isBos(p)?OM_BOS:OM;}
+function mbti(p){return isBos(p)?MBTI_BOS:MBTI;}
+function getQs(){
+  var b=isBos();
+  if(S.test==='valeurs')return b?VQ_BOS:VQ;
+  if(S.test==='orient')return b?OQ_BOS:OQ;
+  return b?SQ_BOS:SQ;
+}
+function pBadge(p){return isBos(p)?'<span class="pbadge bos">BOS</span>':'<span class="pbadge bc">BC</span>';}
+
+// ── Accès Supabase ──
+async function rpc(fn,params){
+  var res=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(params||{})
+  });
+  var txt=await res.text();
+  if(!res.ok){console.error('RPC '+fn,res.status,txt);var e=new Error(txt);e.status=res.status;throw e;}
+  try{return txt?JSON.parse(txt):null;}catch(x){return txt;}
+}
+function isDenied(e){return e&&String(e.message||'').indexOf('acces_refuse')>-1;}
+
+var _rapportCache={};
+async function loadRapport(testId,profilCode,p){
+  var pub=isBos(p)?'ado':'adulte',key=testId+'_'+profilCode+'_'+pub;
+  if(_rapportCache[key]!==undefined)return _rapportCache[key];
+  async function get(pb){
+    var url=SB_URL+'/rest/v1/rapports?select=contenu&test_id=eq.'+encodeURIComponent(testId)
+      +'&profil_code=eq.'+encodeURIComponent(profilCode)+'&public=eq.'+pb+'&limit=1';
+    var r=await fetch(url,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Accept':'application/json'}});
+    if(!r.ok)return null;
+    var rows=await r.json();
+    return rows&&rows.length?rows[0].contenu:null;
+  }
+  var c=null;
+  try{c=await get(pub);if(!c&&pub==='ado')c=await get('adulte');}catch(e){c=null;}
+  _rapportCache[key]=c;
+  return c;
+}
+
+// ── Interface générique ──
+function ss(id){
+  var ids=['screen-login','screen-intro','screen-dashboard','screen-test','screen-results','screen-admin'],i;
+  for(i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el)el.style.display='none';}
+  var t=document.getElementById(id);if(t)t.style.display='block';
+  window.scrollTo(0,0);
+}
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3500);}
+function clip(text){navigator.clipboard.writeText(text).then(function(){toast('Copié : '+text);});}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtD(d){return d?new Date(d).toLocaleDateString('fr-FR'):'—';}
+
+// Fenêtre de confirmation intégrée (remplace confirm())
+function askConfirm(msg,okLabel){
+  return new Promise(function(resolve){
+    document.getElementById('m-conf-msg').textContent=msg;
+    var ok=document.getElementById('m-conf-ok'),no=document.getElementById('m-conf-no');
+    ok.textContent=okLabel||'Confirmer';
+    function done(v){ok.onclick=null;no.onclick=null;closeM('m-confirm');resolve(v);}
+    ok.onclick=function(){done(true);};
+    no.onclick=function(){done(false);};
+    openM('m-confirm');
+  });
+}
+
+function setTab(tab){
+  document.getElementById('tab-b').className='ltab'+(tab==='b'?' act':'');
+  document.getElementById('tab-c').className='ltab'+(tab==='c'?' act':'');
+  document.getElementById('lbl-code').textContent=tab==='c'?'Code consultant':"Code d'accès";
+  document.getElementById('inp-code').placeholder=tab==='c'?'Ex : CONS-XXXX-XXXX':'Ex : RP-ABC-1234';
+}
+function rnd(n,ch){var c='',i;for(i=0;i<n;i++)c+=ch[Math.floor(Math.random()*ch.length)];return c;}
+var CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(p){return (isBos(p)?'BOS-':'RP-')+rnd(3,CH)+'-'+rnd(4,CH);}
+function genConsCode(){return 'CONS-'+rnd(4,CH)+'-'+rnd(4,CH);}
+function genResCode(){return 'RES-'+rnd(6,'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789');}
+
+function doLogout(){
+  resetS();_codes=null;_resCache=[];
+  var a=document.getElementById('admpw');if(a)a.value='';
+  var ids=['nc-n','nc-e','nc-ce','nc-cu','res-lu'],i,el;
+  for(i=0;i<ids.length;i++){el=document.getElementById(ids[i]);if(el)el.value='';}
+  var bc=document.querySelector('input[name="nc-par"][value="bc"]');if(bc)bc.checked=true;
+  ss('screen-login');
+}
+
+// ── Connexion ──
+async function valCode(code){
+  var up=code.toUpperCase().trim();
+  if(DEMO_CODES[up]){var d=DEMO_CODES[up];
+    return{code:d.code,clientName:d.clientName,consultantEmail:'',tests:['valeurs','orient','signat'],
+      isConsultant:false,parcours:d.parcours,consentGiven:false,demo:true};}
+  var r=await rpc('tests_valider_code',{p_code:up});
+  if(!r||!r.ok)return r&&r.err==='expired'?'expired':null;
+  return{code:r.code,clientName:r.client_name,consultantEmail:r.consultant_email||'',expiry:r.expiry,
+    tests:r.tests||['valeurs','orient','signat'],isConsultant:!!r.is_consultant,
+    parcours:r.parcours||'bc',consentGiven:!!r.consent_given};
+}
+
+async function doLogin(){
+  var name=document.getElementById('inp-name').value.trim();
+  var code=document.getElementById('inp-code').value.trim();
+  var err=document.getElementById('lerr');
+  err.style.display='none';
+  if(!name){err.textContent='Veuillez entrer votre prénom et nom.';err.style.display='block';return;}
+  if(!code){err.textContent="Veuillez entrer votre code d'accès.";err.style.display='block';return;}
+  var result=null;
+  try{result=await valCode(code);}
+  catch(ex){err.textContent='Connexion impossible pour le moment. Réessayez dans quelques instants.';err.style.display='block';return;}
+  if(!result){err.textContent='Code invalide. Vérifiez et réessayez.';err.style.display='block';return;}
+  if(result==='expired'){err.textContent='Ce code a expiré. Contactez votre consultant.';err.style.display='block';return;}
+  S.user=name;S.code=result;
+  if(result.isConsultant){S.role='consultant';S.auth=result.code;S.parcours='bc';}
+  else{S.role='beneficiaire';S.parcours=result.parcours||'bc';S.consented=!!result.consentGiven;}
+  showIntro(S.role);
+}
+
+async function doAdminLogin(){
+  var pw=document.getElementById('admpw').value;
+  var errEl=document.getElementById('admpw-err');errEl.style.display='none';
+  var ok=false;
+  try{ok=await rpc('tests_admin_login',{p_pwd:pw});}catch(e){ok=false;}
+  if(ok===true){closeM('m-admpw');S.role='admin';S.auth=pw;S.user='Rodrigue Poncet';showIntro('admin');}
+  else{errEl.style.display='block';}
+}
+
+// ── Écrans d'introduction ──
+function showIntro(role){
+  ss('screen-intro');
+  var fn=(S.user||'').split(' ')[0],b=isBos();
+  document.getElementById('ibody').innerHTML=role==='admin'?buildIntroAdmin():role==='consultant'?buildIntroCons():buildIntroBenef(fn);
+  document.getElementById('ibadge').textContent=role==='admin'?'Espace Dirigeant':role==='consultant'?'Espace Consultant':(b?'Bienvenue sur ton espace':'Bienvenue sur votre espace');
+  document.getElementById('ih1').textContent=role==='admin'?'Administration RELIANCE®':'Plateforme RELIANCE®';
+  document.getElementById('isub').textContent=role==='admin'?'Gestion des accès, suivi et cadre méthodologique.':role==='consultant'?"Plateforme d'évaluation à destination de vos bénéficiaires.":(b?"Des questionnaires pour mieux te connaître.":"Des outils d'exploration conçus pour mieux vous connaître.");
+  document.getElementById('iwelc').textContent=role==='admin'?'Rodrigue Poncet — RP Coaching & Formation':role==='consultant'?'Bonjour '+fn:(b?'Bonjour '+fn+' — voici comment ça se passe':'Bonjour '+fn+' — Voici ce que vous allez vivre');
+}
+
+function buildIntroBenef(fn){
+  if(isBos()){
+    return '<div class="icard"><div class="icard-icon">🎯</div><h3>À quoi servent ces questionnaires ?</h3>'
+      +'<p>Ces questionnaires t\'aident à <strong>mieux te connaître</strong> dans le cadre de ton bilan d\'orientation. Ce ne sont pas des contrôles : il n\'y a pas de bonne ou de mauvaise réponse.</p>'
+      +'<p>Réponds spontanément, comme tu es aujourd\'hui. Tes résultats seront ensuite discutés avec ton consultant.</p></div>'
+      +'<div class="igrid">'
+      +'<div class="imini"><div class="mico">🧭</div><h4>Boussole de Valeurs</h4><p>40 questions · ~12 min</p></div>'
+      +'<div class="imini"><div class="mico">🎯</div><h4>Orientation Professionnelle</h4><p>42 questions · ~10 min</p></div>'
+      +'<div class="imini"><div class="mico">✶</div><h4>Signature Comportementale</h4><p>30 questions · ~15 min</p></div>'
+      +'</div>'
+      +'<div class="icard"><div class="icard-icon">🔒</div><h3>Confidentialité</h3>'
+      +'<p>Tes réponses servent <strong>uniquement à ton accompagnement</strong>. À la fin de chaque questionnaire, tu recevras un <strong>code résultat</strong> à donner à ton consultant.</p>'
+      +'<p>Dans certains questionnaires, tu peux <strong>passer quelques questions</strong> si tu ne sais pas quoi répondre.</p></div>'
+      +'<button class="ibtn" onclick="showDash()">Accéder à mes questionnaires →</button>';
+  }
+  return '<div class="icard"><div class="icard-icon">🎯</div><h3>À quoi servent ces évaluations ?</h3>'
+    +'<p>Ces outils ont été conçus dans le cadre de votre bilan de compétences. Ils constituent des <strong>supports de réflexion</strong> pour mieux vous connaître — non des tests de recrutement ni des diagnostics cliniques.</p>'
+    +'<p>Il n\'y a pas de bonnes ou de mauvaises réponses. Répondez avec spontanéité.</p></div>'
+    +'<div class="igrid">'
+    +'<div class="imini"><div class="mico">🧭</div><h4>Boussole de Valeurs</h4><p>40 portraits · ~12 min</p></div>'
+    +'<div class="imini"><div class="mico">🎯</div><h4>Orientation Professionnelle</h4><p>42 questions · ~10 min</p></div>'
+    +'<div class="imini"><div class="mico">✶</div><h4>Signature Comportementale</h4><p>30 questions · ~15 min</p></div>'
+    +'</div>'
+    +'<div class="icard"><div class="icard-icon">🔒</div><h3>Confidentialité</h3>'
+    +'<p>Vos réponses sont utilisées <strong>exclusivement dans le cadre de votre accompagnement</strong>. À la fin de chaque test vous recevrez un <strong>code résultat</strong> à partager avec votre consultant — c\'est vous qui initiez ce partage.</p>'
+    +'<p>Vous pouvez <strong>passer certaines questions</strong> sans invalider votre profil.</p></div>'
+    +'<button class="ibtn" onclick="showDash()">Accéder à mes tests →</button>';
+}
+
+function buildIntroCons(){
+  return '<div class="icard"><div class="icard-icon">🤝</div><h3>Votre rôle en tant que consultant RELIANCE®</h3>'
+    +'<p>Ces outils sont des <strong>supports d\'accompagnement professionnel</strong>. Ils s\'inscrivent dans la méthodologie RELIANCE® et doivent être utilisés exclusivement dans le cadre d\'un bilan de compétences, d\'un bilan d\'orientation ou d\'un coaching professionnel.</p>'
+    +'<ul><li>Ne pas reproduire, modifier ou redistribuer les outils sans autorisation</li>'
+    +'<li>Utiliser les résultats dans un cadre éthique et bienveillant</li>'
+    +'<li>Ne jamais utiliser les profils à des fins de recrutement</li>'
+    +'<li>Présenter les résultats comme des pistes de réflexion, non des vérités absolues</li></ul></div>'
+    +'<div class="icard"><div class="icard-icon">🎓</div><h3>Deux versions : BC et BOS</h3>'
+    +'<p>À la création d\'un code, choisissez le parcours :</p>'
+    +'<ul><li><strong>BC</strong> (bilan de compétences) : version adulte, vouvoiement.</li>'
+    +'<li><strong>BOS</strong> (bilan d\'orientation scolaire) : version pour les jeunes de la 3e aux études supérieures, tutoiement, questions et résultats adaptés.</li></ul>'
+    +'<p>Les calculs sont identiques : seules les formulations changent.</p></div>'
+    +'<div class="icard"><div class="icard-icon">📋</div><h3>Récupérer les résultats d\'un bénéficiaire</h3>'
+    +'<p>À la fin de chaque test, votre bénéficiaire reçoit un <strong>code résultat</strong> (ex : RES-ABC123). Il vous le communique par email ou SMS. Saisissez-le dans l\'onglet Résultats pour accéder au rapport complet.</p></div>'
+    +'<button class="ibtn" onclick="goAdmin()">Accéder à mon espace →</button>';
+}
+
+function buildIntroAdmin(){
+  return '<div class="icard"><div class="icard-icon">📚</div><h3>Crédibilité des modèles utilisés</h3>'
+    +'<div class="cred"><h4>Boussole de Valeurs — Inspiré de Schwartz</h4><p>Le modèle de <strong>Shalom H. Schwartz</strong> est validé dans plus de 80 pays. Les questions RELIANCE® s\'en inspirent avec une reformulation projective originale.</p></div>'
+    +'<div class="cred"><h4>Orientation Professionnelle — Inspiré de Holland (RIASEC)</h4><p>Le modèle RIASEC de <strong>John L. Holland</strong> est reconnu par l\'ONISEP et France Travail. Exploration des métiers via le moteur RIASEC Investigation (Fabien Beltrame), basé sur le ROME de France Travail.</p></div>'
+    +'<div class="cred"><h4>Signature Comportementale — Inspiré des types de Jung</h4><p>Les 5 axes s\'inspirent de la typologie de Jung et du modèle Big Five sans reproduire aucune question protégée. Les questions et descriptions sont des créations originales.</p></div>'
+    +'<div class="cred"><h4>Deux versions : BC et BOS</h4><p>La version BOS reprend exactement les mêmes dimensions et les mêmes calculs, avec des formulations adaptées aux jeunes (3e aux études supérieures) et le tutoiement.</p></div></div>'
+    +'<div class="icard"><div class="icard-icon">📊</div><h3>Arguments pour l’auditeur, le prescripteur et le bénéficiaire</h3>'
+    +'<div class="cred"><h4>Pour l’auditeur Qualiopi</h4><p>Ces évaluations s’inscrivent dans la <strong>phase d’investigation</strong> du bilan (L.6313-4 Code du travail). Présentées comme <strong>supports pédagogiques</strong>. Consentement éclairé horodaté (et accord parental déclaré pour les mineurs en BOS), traçabilité complète disponible.</p></div>'
+    +'<div class="cred"><h4>Pour le prescripteur (France Travail, OPCO, RH)</h4><p>Les outils sont fondés sur des modèles reconnus (Schwartz, Holland, Jung). Ils ne sont pas utilisés à des fins de sélection ou de recrutement. Chaque résultat est interprété en entretien avec un consultant formé, dans le respect du cadre déontologique. RP Coaching &amp; Formation est certifié <strong>Qualiopi</strong> et titulaire du NDA 27390135539.</p></div>'
+    +'<div class="cred"><h4>Pour le bénéficiaire inquiet</h4><p>Ces évaluations ne sont pas des tests à étiquette. Elles aident à <strong>mieux se connaître</strong>, pas à se classer. Les résultats sont partagés avec le consultant grâce au code résultat. Il n’y a pas de bonnes ou de mauvaises réponses.</p></div>'
+    +'<div class="cred"><h4>Traçabilité pour audit</h4><ul style="font-size:.83rem;color:var(--tx);line-height:1.8;padding-left:16px;"><li>Date et heure de chaque passation</li><li>Consentement éclairé accepté avant accès (accord parental déclaré en BOS)</li><li>Code nominatif avec expiration</li><li>Consultant créateur identifié</li><li>Codes et résultats masqués un mois après l’expiration du code (fin prévue du bilan) ; suppression définitive en base au plus tard après 3 ans</li></ul></div></div>'
+    +'<div class="icard"><div class="icard-icon">⚖️</div><h3>Protection juridique</h3>'
+    +'<div class="prot"><h4>Mention obligatoire dans vos documents clients</h4>'
+    +'<div class="legal-quote">« Les outils d’évaluation utilisés (Boussole de Valeurs, Orientation Professionnelle, Signature Comportementale) sont des instruments développés dans le cadre de la méthodologie RELIANCE®, inspirés de modèles psychométriques reconnus. Ils constituent des supports de réflexion professionnelle et ne sauraient être assimilés à des tests psychométriques normés ou à des diagnostics cliniques. »</div>'
+    +'<ul><li>Convention de bilan : clause mentionnant l\'usage des outils comme supports pédagogiques</li>'
+    +'<li>RGPD : durée de conservation et droit à l\'effacement ; accord parental pour les mineurs (BOS)</li></ul></div></div>'
+    +'<div class="icard"><div class="icard-icon">🛠️</div><h3>Faire évoluer la plateforme</h3>'
+    +'<p>Utilisez ce bloc pour demander des modifications à Claude. Copiez et collez dans une nouvelle conversation.</p>'
+    +'<div class="devbox"><div class="devbox-hdr"><span class="devbox-lbl">Commande de modification</span>'
+    +'<button class="devbox-copy" onclick="copyDevPrompt()">Copier</button></div>'
+    +'<pre id="devprompt">Je travaille sur la plateforme RELIANCE® Tests v5 (HTML standalone, Supabase via fonctions RPC sécurisées).\n\nContexte : 3 tests (Boussole de Valeurs, Orientation Professionnelle, Signature Comportementale) en deux versions BC (adultes, vouvoiement) et BOS (jeunes, tutoiement), codes d\'accès, panel admin, gestion consultants.\n\nModification demandée :\n[DÉCRIVEZ ICI]</pre></div></div>'
+    +'<button class="ibtn" onclick="goAdmin()">Accéder à l\'administration →</button>';
+}
+
+// ── Consentement ──
+function showConsent(){
+  ss('screen-intro');
+  var b=isBos();
+  document.getElementById('ibadge').textContent='Avant de commencer';
+  document.getElementById('ih1').textContent=b?'Ton accord':'Consentement éclairé';
+  document.getElementById('isub').textContent=b?'Lis et coche les cases ci-dessous pour commencer':'Veuillez lire et accepter les conditions ci-dessous';
+  document.getElementById('iwelc').textContent='';
+  var html;
+  if(b){
+    html='<div class="icard"><div class="icard-icon">📝</div><h3>Ce qu\'il faut savoir</h3>'
+      +'<p>Dans le cadre de ton bilan d\'orientation avec <strong>RP Coaching &amp; Formation</strong>, tu vas répondre à des questionnaires qui t\'aident à <strong>mieux te connaître</strong>.</p>'
+      +'<div class="cbox"><p>Ce ne sont <strong>pas des tests notés</strong> ni des examens. Ils s\'inspirent de modèles reconnus et servent de point de départ pour échanger avec ton consultant.</p></div>'
+      +'<p class="cpara">Tes réponses sont <strong>confidentielles</strong> et utilisées uniquement pour ton accompagnement. Tu peux demander à les consulter ou à les faire supprimer (RGPD).</p>'
+      +'<div class="cchk"><label><input type="checkbox" id="consent-cb"><span>J\'ai compris que ces questionnaires servent à mieux me connaître dans le cadre de mon bilan d\'orientation, et j\'accepte que mes réponses soient partagées avec mon consultant.</span></label>'
+      +'<label style="margin-top:10px;"><input type="checkbox" id="consent-parent"><span>Mes parents (ou responsables légaux) sont informés et d\'accord.</span></label></div>'
+      +'<button class="ibtn" style="margin-top:16px;" onclick="acceptConsent()">C\'est parti →</button></div>';
+  }else{
+    html='<div class="icard"><div class="icard-icon">📝</div><h3>Information importante</h3>'
+      +'<p>Dans le cadre de votre bilan de compétences avec <strong>RP Coaching &amp; Formation</strong>, vous allez réaliser des évaluations conçues comme des <strong>supports de réflexion professionnelle</strong>.</p>'
+      +'<div class="cbox"><p>Ces outils <strong>ne sont pas des tests psychométriques certifiés</strong>. Inspirés des modèles Schwartz, Holland et Jung, ils servent de supports d’accompagnement dans votre démarche de bilan de compétences.</p></div>'
+      +'<p class="cpara">Vos réponses sont <strong>confidentielles</strong> et utilisées uniquement dans le cadre de votre accompagnement. Droit d’accès et d’effacement garanti (RGPD).</p>'
+      +'<div class="cchk"><label><input type="checkbox" id="consent-cb"><span>J’ai pris connaissance que ces évaluations sont des <strong>supports de réflexion</strong> et non des tests certifiés. J’accepte que mes réponses soient utilisées dans le cadre de mon bilan.</span></label></div>'
+      +'<button class="ibtn" style="margin-top:16px;" onclick="acceptConsent()">Accepter et accéder à mes tests →</button></div>';
+  }
+  document.getElementById('ibody').innerHTML=html;
+}
+
+async function acceptConsent(){
+  var b=isBos(),cb=document.getElementById('consent-cb'),cp=document.getElementById('consent-parent');
+  if(!cb||!cb.checked){toast(b?'Coche la première case pour continuer.':'Veuillez cocher la case pour continuer.');return;}
+  if(b&&(!cp||!cp.checked)){toast('Coche aussi la case sur l\'accord de tes parents.');return;}
+  S.consented=true;
+  if(S.code&&!S.code.demo){
+    try{await rpc('tests_consentement',{p_code:S.code.code,p_parent:b?true:false});}
+    catch(e){console.error('Consent save error:',e);}
+  }
+  showDash();
+}
+
+// ── Tableau de bord ──
+function showDash(){
+  if(S.role==='beneficiaire'&&!S.consented){showConsent();return;}
+  ss('screen-dashboard');
+  var b=isBos();
+  document.getElementById('dh-uname').textContent=S.user||'';
+  document.getElementById('dgreet').textContent='Bonjour, '+(S.user||'').split(' ')[0]+' 👋';
+  document.getElementById('dintro').textContent=b?"Voici tes questionnaires. Fais-les dans l'ordre proposé, à ton rythme."
+    :"Voici vos tests disponibles. Réalisez-les dans l'ordre recommandé pour une expérience optimale.";
+  var avail=(S.code&&S.code.tests)||['valeurs','orient','signat'];
+  var html='',i,tid,m,done,fn2;
+  for(i=0;i<avail.length;i++){
+    tid=avail[i];m=TM[tid];if(!m)continue;
+    done=S.results[tid]!=null;
+    fn2=done?"showResState('"+tid+"')":"startTest('"+tid+"')";
+    html+='<div class="tcard'+(done?' done':'')+'" onclick="'+fn2+'">'
+      +'<div class="tcnum">'+String(i+1).padStart(2,'0')+'</div>'
+      +'<div class="tcico '+m.ic+'">'+m.icon+'</div>'
+      +'<div class="tcsub">'+m.sub+'</div>'
+      +'<div class="tctitle">'+m.title+'</div>'
+      +'<div class="tcdesc">'+(b?m.descBos:m.desc)+'</div>'
+      +'<div class="tcmeta"><span>'+m.duree+'</span><span>'+m.nb+'</span></div>'
+      +(done?'<span class="bdone">✓ '+(b?'Tes résultats':'Résultats disponibles')+'</span>':'<span class="bavail">→ Commencer</span>')
+      +'</div>';
+  }
+  document.getElementById('tgrid').innerHTML=html;
+}
+
+// ── Passation ──
+function startTest(tid){
+  S.test=tid;S.q=0;S.answers[tid]={};S.skips=4;S.skipped={};
+  ss('screen-test');
+  document.getElementById('ttitle').textContent=TM[tid].title;
+  document.getElementById('spwrap').style.display=TM[tid].skipable?'block':'none';
+  renderQ();
+}
+function renderQ(){
+  var qs=getQs(),q=qs[S.q],total=qs.length,b=isBos();
+  var pct=Math.round(S.q/total*100);
+  document.getElementById('ptxt').textContent='Question '+(S.q+1)+' / '+total;
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pfill').style.width=pct+'%';
+  if(TM[S.test].skipable){
+    var sp=document.getElementById('spill');
+    sp.textContent=S.skips+' passe'+(S.skips>1?'s':'');
+    sp.className='spill'+(S.skips===1?' warn':S.skips===0?' none':'');
+  }
+  var saved=S.answers[S.test][q.id];
+  var skipped=S.skipped[q.id];
+  var isLast=S.q===total-1;
+  var canSkip=TM[S.test].skipable&&S.skips>0&&!skipped;
+  var html='<div class="qblk act">'
+    +'<div class="qnum">Question '+(S.q+1)+' sur '+total+(skipped?' · <em style="color:var(--o)">Passée</em>':'')+'</div>'
+    +'<div class="qtxt">'+esc(q.t)+'</div>';
+  if(q.c)html+='<div class="qctx">'+esc(q.c)+'</div>';
+  if(S.test==='valeurs'){
+    html+='<div class="lkrt">';
+    for(var v=1;v<=6;v++){
+      html+='<button class="lbtn'+(saved===v?' sel':'')+'" onclick="pick('+q.id+','+v+',this)"><span class="vn">'+v+'</span></button>';
+    }
+    html+='</div><div class="llbls"><span>Ne me ressemble pas du tout</span><span>Me ressemble tout à fait</span></div>';
+  }else{
+    var opts=q.o||['Oui','Non'];
+    html+='<div class="opts">';
+    for(var oi=0;oi<opts.length;oi++){
+      html+='<button class="obtn'+(saved===oi?' sel':'')+'" onclick="pick('+q.id+','+oi+',this)">'
+        +'<div class="radio"></div><div class="otxt">'+esc(opts[oi])+'</div></button>';
+    }
+    html+='</div>';
+  }
+  html+='<div class="navbtns">'
+    +'<button class="btn-prev" style="visibility:'+(S.q>0?'visible':'hidden')+'" onclick="prevQ()">← Précédent</button>'
+    +'<div style="display:flex;gap:8px;">';
+  if(TM[S.test].skipable){
+    html+='<button class="btn-skip"'+(canSkip?'':' disabled')+' onclick="skipQ()">Passer ('+S.skips+')</button>';
+  }
+  html+='<button class="btn-next" id="btn-next"'+((saved==null&&!skipped)?' disabled':'')+' onclick="'+(isLast?'finishTest()':'nextQ()')+'">'
+    +(isLast?(b?'Voir mes résultats →':'Voir mes résultats →'):'Suivant →')+'</button>'
+    +'</div></div></div>';
+  document.getElementById('tcont').innerHTML=html;
+  window.scrollTo(0,0);
+}
+function pick(qId,val,el){
+  S.answers[S.test][qId]=val;delete S.skipped[qId];
+  var btns=Array.from(document.querySelectorAll(S.test==='valeurs'?'.lkrt .lbtn':'.obtn'));
+  for(var i=0;i<btns.length;i++)btns[i].classList.remove('sel');
+  el.classList.add('sel');
+  document.getElementById('btn-next').disabled=false;
+}
+function nextQ(){var qs=getQs();if(S.q<qs.length-1){S.q++;renderQ();}}
+function prevQ(){if(S.q>0){S.q--;renderQ();}}
+function skipQ(){if(S.skips<=0)return;S.skipped[getQs()[S.q].id]=true;S.skips--;nextQ();}
+async function confirmBack(){
+  var ok=await askConfirm(isBos()?'Revenir au tableau de bord ? Tes réponses à ce questionnaire seront perdues.'
+    :'Revenir au tableau de bord ? Vos réponses à ce test seront perdues.','Revenir');
+  if(ok)showDash();
+}
+
+var _saving=false;
+async function finishTest(){
+  if(_saving)return;
+  _saving=true;
+  var bn=document.getElementById('btn-next');
+  if(bn){bn.disabled=true;bn.textContent='Enregistrement…';}
+  try{await doFinishTest();}finally{_saving=false;}
+}
+async function doFinishTest(){
+  var r;
+  if(S.test==='valeurs')r=calcV();
+  else if(S.test==='orient')r=calcO();
+  else r=calcS();
+  var demo=S.code&&S.code.demo;
+  var rc=demo?'DEMO':genResCode();
+  r._code=rc;r._date=new Date().toISOString();r._client=S.user;r._test=S.test;r._parcours=S.parcours;
+  S.results[S.test]=r;
+  var ok=demo?true:false;
+  if(!demo){
+    try{ok=await rpc('tests_enregistrer_resultat',{p_access_code:S.code.code,p_result_code:rc,p_client:S.user,p_test:S.test,p_data:r,p_parcours:S.parcours})===true;}
+    catch(e){console.error('saveResult error:',e);ok=false;}
+  }
+  S.saveOk[S.test]=ok;
+  showRes(S.test,r,S.parcours,'benef');
+}
+
+// ── Calculs (identiques BC / BOS) ──
+function calcV(){
+  var qs=getQs(),dims=['A','S','H','R','P','SE','C','T','B','U'],scores={},counts={},i,a;
+  for(i=0;i<dims.length;i++){scores[dims[i]]=0;counts[dims[i]]=0;}
+  for(i=0;i<qs.length;i++){a=S.answers.valeurs[qs[i].id];if(a!=null){scores[qs[i].d]+=a;counts[qs[i].d]++;}}
+  var avg={};
+  for(i=0;i<dims.length;i++)avg[dims[i]]=counts[dims[i]]>0?scores[dims[i]]/counts[dims[i]]:0;
+  return{scores:avg,sorted:dims.slice().sort(function(a,b){return avg[b]-avg[a];}),dims:dims};
+}
+function calcO(){
+  var qs=getQs(),keys=['R','I','Ar','So','E','C'],scores={},counts={},i,a;
+  for(i=0;i<keys.length;i++){scores[keys[i]]=0;counts[keys[i]]=0;}
+  for(i=0;i<qs.length;i++){a=S.answers.orient[qs[i].id];if(a===0)scores[qs[i].d]++;if(a!=null)counts[qs[i].d]++;}
+  var pcts={};
+  for(i=0;i<keys.length;i++)pcts[keys[i]]=counts[keys[i]]>0?Math.round(scores[keys[i]]/counts[keys[i]]*100):0;
+  var sorted=keys.slice().sort(function(a,b){return pcts[b]-pcts[a];});
+  return{pcts:pcts,sorted:sorted,code3:sorted[0]+sorted[1]+sorted[2]};
+}
+function calcS(){
+  var qs=getQs(),ax={EI:{E:0,I:0},SN:{S:0,N:0},TF:{T:0,F:0},JP:{J:0,P:0},AT:{A:0,T2:0}},i,q,a;
+  for(i=0;i<qs.length;i++){q=qs[i];a=S.answers.signat[q.id];if(a==null)continue;
+    if(q.d==='EI'){if(a===0)ax.EI.E++;else ax.EI.I++;}
+    if(q.d==='SN'){if(a===0)ax.SN.S++;else ax.SN.N++;}
+    if(q.d==='TF'){if(a===0)ax.TF.T++;else ax.TF.F++;}
+    if(q.d==='JP'){if(a===0)ax.JP.J++;else ax.JP.P++;}
+    if(q.d==='AT'){if(a===0)ax.AT.A++;else ax.AT.T2++;}
+  }
+  function pf(a,b){var t=a+b||1;return{l:Math.round(a/t*100),r:Math.round(b/t*100)};}
+  var EI=pf(ax.EI.E,ax.EI.I),SN=pf(ax.SN.S,ax.SN.N),TF=pf(ax.TF.T,ax.TF.F),JP=pf(ax.JP.J,ax.JP.P),AT=pf(ax.AT.A,ax.AT.T2);
+  var type=(EI.l>=EI.r?'E':'I')+(SN.l>=SN.r?'S':'N')+(TF.l>=TF.r?'T':'F')+(JP.l>=JP.r?'J':'P');
+  return{type:type,variant:AT.l>=AT.r?'A':'T',pcts:{E:EI.l,I:EI.r,S:SN.l,N:SN.r,T:TF.l,F:TF.r,J:JP.l,P:JP.r,A:AT.l,Tu:AT.r}};
+}
+
+// ── Rapports détaillés ──
+function rBox(label,txt,cls){
+  if(!txt)return '';
+  return '<div class="rbox'+(cls?' '+cls:'')+'"><div class="rbox-l">'+label+'</div><p>'+esc(txt)+'</p></div>';
+}
+function renderRapportValeur(c,rank,p){
+  if(!c)return '';
+  var b=isBos(p);
+  return '<div class="rsec rrap o"><div class="rrap-in">'
+    +'<div class="rkick">'+(b?'Ta valeur n°':'Votre valeur n°')+rank+'</div>'
+    +'<h3>'+esc(c.emoji||'')+' '+esc(c.label||'')+'</h3>'
+    +'<p class="rdef">'+esc(c.definition||'')+'</p>'
+    +rBox(b?'Ce que ça veut dire pour toi':'Ce que cela signifie pour vous',c.comprendre)
+    +rBox(b?'Où cette valeur peut s\'exprimer':'Environnements et métiers correspondants',c.metiers)
+    +rBox('Point de vigilance',c.vigilance,'vig')
+    +'</div></div>';
+}
+function renderRapportRiasec(c,rank,p){
+  if(!c)return '';
+  var b=isBos(p);
+  return '<div class="rsec rrap p"><div class="rrap-in">'
+    +'<div class="rkick">'+(b?'Ton orientation n°':'Votre orientation n°')+rank+'</div>'
+    +'<h3>'+esc(c.emoji||'')+' '+esc(c.titre||c.label||'')+'</h3>'
+    +'<p class="rdef">'+esc(c.definition||'')+'</p>'
+    +rBox(b?'Ce qui te caractérise':'Caractéristiques',c.caracteristiques)
+    +'<div class="rgrid2">'+rBox(b?'Tes points forts':'Points forts',c.points_forts)+rBox(b?'Là où tu te sens bien':'Environnement idéal',c.environnement)+'</div>'
+    +rBox(b?'Pistes de métiers et de formations':'Pistes métiers',c.metiers)
+    +'</div></div>';
+}
+function renderRapportMbti(type,c,p){
+  if(!c)return '';
+  var b=isBos(p);
+  return '<div class="rsec rrap o"><div class="rrap-in">'
+    +'<div class="rkick">'+(b?'Ton profil en détail':'Votre profil de personnalité')+'</div>'
+    +'<h3>'+esc(c.titre||type)+'</h3>'
+    +'<p class="rdef">'+esc(c.description||'')+'</p>'
+    +'<div class="rgrid2">'+rBox(b?'Tes forces':'Vos forces',c.forces,'ok')+rBox('Points de vigilance',c.faiblesses||c.defis,'vig')+'</div>'
+    +rBox(b?'En cours et en groupe':'Comportement au travail',c.comportement_travail||c.travail_ideal)
+    +'<div class="rgrid2">'+rBox(b?'Là où tu te sens bien':'Situations épanouissantes',c.situations_epanouissantes,'ok')+rBox(b?'Ce qui peut être difficile':'Situations difficiles',c.situations_difficiles,'er')+'</div>'
+    +rBox(b?'Pistes de métiers':'Pistes métiers',c.parcours_pro||c.metiers)
+    +'</div></div>';
+}
+
+// ── Résultats ──
+// Échelle 1 à 6 convertie en 0 à 100 % (1 = 0 %, 6 = 100 %)
+function valPct(s){if(!s||s<1)return 0;return Math.max(0,Math.min(100,Math.round((s-1)/5*100)));}
+
+function htmlV(r,p){
+  var V=vm(p),b=isBos(p);
+  var dims=r.dims||['A','S','H','R','P','SE','C','T','B','U'];
+  var bars='',i,d,pct,top3=r.sorted.slice(0,3);
+  for(i=0;i<dims.length;i++){
+    d=dims[i];pct=valPct(r.scores[d]);
+    bars+='<div class="bitem"><div class="brow"><span class="bname">'+V[d].l+'</span><span class="bscore">'+pct+' %</span></div>'
+      +'<div class="btrack"><div class="bfill" data-w="'+pct+'" style="width:0"></div></div></div>';
+  }
+  var top3html='';
+  for(i=0;i<3;i++){d=top3[i];top3html+='<div class="pdesc"><p><strong>'+(i+1)+'. '+V[d].l+'</strong> &mdash; '+V[d].d+'</p></div>';}
+  return '<div class="rsec"><h3>'+(b?'Tes valeurs fondamentales':'Vos valeurs fondamentales')+'</h3>'+bars
+    +'<div class="codeblk"><div class="cblbl">'+(b?'Tes 3 valeurs principales':'Vos 3 valeurs dominantes')+'</div>'
+    +'<div class="cbval">'+top3.map(function(d){return V[d].l;}).join(' · ')+'</div></div></div>'
+    +'<div class="rsec"><h3>'+(b?'Ce que disent tes valeurs principales':'Ce que disent vos valeurs dominantes')+'</h3>'+top3html+'</div>';
+}
+
+function htmlO(r,p){
+  var O=om(p),b=isBos(p),bars='',i,d;
+  for(i=0;i<r.sorted.length;i++){
+    d=r.sorted[i];
+    bars+='<div class="bitem"><div class="brow"><span class="bname">'+O[d].e+' '+O[d].l+'</span><span class="bscore">'+r.pcts[d]+'%</span></div>'
+      +'<div class="btrack"><div class="bfill" data-w="'+r.pcts[d]+'" style="width:0"></div></div></div>';
+  }
+  var label1=r.sorted.slice(0,3).map(function(d){return O[d].l;}).join(' · ');
+  var code3=r.sorted[0]+r.sorted[1]+r.sorted[2];
+  var steps=b
+    ?'<li>Avec ton consultant, clique sur le bouton ci-dessous pour ouvrir le moteur</li>'
+      +'<li>Descends jusqu’au bloc <strong>Méthode J. Holland</strong> (le dernier)</li>'
+      +'<li>Saisis tes 3 lettres dans l’ordre : <strong>'+r.sorted[0]+', '+r.sorted[1]+', '+r.sorted[2]+'</strong></li>'
+      +'<li>Clique sur <strong>Rechercher</strong></li>'
+      +'<li style="font-weight:500;color:var(--pd);">Note les métiers qui te parlent : vous en discuterez ensemble</li>'
+    :'<li>Cliquez sur le bouton ci-dessous pour ouvrir le moteur</li>'
+      +'<li>Faites défiler jusqu’au bloc <strong>Méthode J. Holland</strong> (dernier pavé)</li>'
+      +'<li>Saisissez vos lettres dans l’ordre décroissant : <strong>'+r.sorted[0]+', '+r.sorted[1]+', '+r.sorted[2]+'</strong></li>'
+      +'<li>Cliquez sur <strong>Rechercher</strong></li>'
+      +'<li style="font-weight:500;color:var(--pd);">Communiquez les fiches métiers retenues à votre consultant</li>';
+  var riasecSec='<div class="rsec">'
+    +'<h3>'+(b?'Explorer les métiers de ton profil':'Explorer les métiers de votre profil')+'</h3>'
+    +'<div class="hcode"><div class="hcode-l">'+(b?'Ton code Holland':'Votre code Holland')+'</div>'
+    +'<div class="hcode-v">'+code3+'</div><div class="hcode-s">'+label1+'</div></div>'
+    +'<div class="rbox-wrap"><div style="font-size:.85rem;font-weight:600;color:var(--pd);margin-bottom:10px;">Moteur de recherche métiers RIASEC-ROME</div>'
+    +'<p style="font-size:.82rem;color:var(--tx);line-height:1.7;margin-bottom:14px;">'+(b?'Ce moteur te montre les fiches métiers qui correspondent à ton profil.':'Utilisez le moteur de recherche ci-dessous pour découvrir les fiches métiers correspondant à votre profil Holland.')+'</p>'
+    +'<div class="howto"><div class="howto-l">'+(b?'Comment faire':'Mode d’emploi')+'</div><ol>'+steps+'</ol></div>'
+    +'<a href="'+RIASEC_URL+'" target="_blank" rel="noopener" class="riasec-btn">🔗 '+(b?'Ouvrir le moteur de recherche':'Ouvrir le moteur de recherche RIASEC')+'</a>'
+    +'<div style="font-size:.73rem;color:var(--tl);margin-top:9px;">Source : RIASEC Investigation — Fabien Beltrame (deporientation.pages-perso.free.fr) — Base ROME France Travail</div>'
+    +'</div></div>';
+  var descs='';
+  for(i=0;i<3&&i<r.sorted.length;i++){d=r.sorted[i];descs+='<div class="pdesc"><p><strong>'+O[d].e+' '+O[d].l+' :</strong> '+O[d].d+'</p></div>';}
+  return '<div class="rsec"><h3>'+(b?'Tes six orientations':'Vos six orientations')+'</h3>'+bars
+    +'<div class="codeblk"><div class="cblbl">'+(b?'Ton code d\'orientation RELIANCE®':'Votre code d\'orientation RELIANCE®')+'</div>'
+    +'<div class="cbval">'+r.sorted.slice(0,3).join(' · ')+'</div>'
+    +'<div class="cbsub">'+label1+'</div></div></div>'
+    +riasecSec
+    +'<div class="rsec"><h3>'+(b?'Ce que disent tes orientations principales':'Ce que disent vos orientations dominantes')+'</h3>'+descs+'</div>';
+}
+
+// Axes de la Signature : titres et phrases par pôle (BC = vous, BOS = tu)
+var SAXES=[
+  {k:'EI',t:'Énergie',qbc:'Où vous puisez votre énergie',qbos:'Où tu puises ton énergie',
+   L:{c:'E',l:'Extraverti(e)',bc:'Vous puisez votre énergie dans les échanges et l\'action avec les autres.',bos:'Tu prends ton énergie dans les échanges et l\'action avec les autres.'},
+   R:{c:'I',l:'Introverti(e)',bc:'Vous vous ressourcez plutôt au calme, seul(e) ou en petit comité.',bos:'Tu te ressources plutôt au calme, seul(e) ou avec peu de monde.'}},
+  {k:'SN',t:'Perception',qbc:'Comment vous prenez l\'information',qbos:'Comment tu prends l\'information',
+   L:{c:'S',l:'Sensoriel(le)',bc:'Vous privilégiez les faits concrets et les informations précises.',bos:'Tu préfères les faits concrets et les exemples précis.'},
+   R:{c:'N',l:'Intuitif(ve)',bc:'Vous êtes attiré(e) par les idées d\'ensemble et les possibilités futures.',bos:'Tu aimes les idées d\'ensemble et imaginer ce qui pourrait être.'}},
+  {k:'TF',t:'Décision',qbc:'Comment vous décidez',qbos:'Comment tu choisis',
+   L:{c:'T',l:'Analytique',bc:'Vous décidez avant tout avec la logique et l\'analyse objective.',bos:'Tu décides surtout avec la logique et les faits.'},
+   R:{c:'F',l:'Empathique',bc:'Vous décidez en tenant compte des personnes et de vos valeurs.',bos:'Pour décider, tu tiens beaucoup compte de ce que ressentent les autres.'}},
+  {k:'JP',t:'Organisation',qbc:'Comment vous vous organisez',qbos:'Comment tu t\'organises',
+   L:{c:'J',l:'Organisé(e)',bc:'Vous aimez planifier, structurer et tenir un cap.',bos:'Tu aimes prévoir, planifier et avancer avec un plan.'},
+   R:{c:'P',l:'Flexible',bc:'Vous préférez vous adapter au fur et à mesure et garder vos options ouvertes.',bos:'Tu préfères t\'adapter au fur et à mesure et garder plusieurs options.'}},
+  {k:'AT',t:'Face à la pression',qbc:'Comment vous vivez la pression',qbos:'Comment tu vis la pression',
+   L:{c:'A',l:'Serein(e)',bc:'Vous restez plutôt serein(e) et confiant(e) face à la pression.',bos:'Tu restes plutôt calme et confiant(e), même sous pression.'},
+   R:{c:'T',l:'Vigilant(e)',bc:'Vous vous remettez volontiers en question ; le stress peut être plus présent, mais il nourrit souvent votre exigence.',bos:'Tu te remets souvent en question et le stress peut être plus présent : c\'est aussi un moteur pour progresser.'}}
+];
+function sIntensity(d){
+  if(d<=55)return 'équilibré';
+  if(d<70)return 'préférence légère';
+  if(d<85)return 'préférence marquée';
+  return 'préférence très marquée';
+}
+
+function htmlS(r,p){
+  var b=isBos(p),M=mbti(p);
+  var ti=M[r.type]||{n:'Profil singulier',d:b?'Ton profil est unique : tu l\'exploreras avec ton consultant.':'Votre profil est unique, à explorer en entretien.'};
+  var q=r.pcts||{};
+  var vals={EI:[q.E,q.I],SN:[q.S,q.N],TF:[q.T,q.F],JP:[q.J,q.P],AT:[q.A,q.Tu]};
+  var axHtml='',i,ax,lv,rv,dom,d,side,txt,lbl;
+  for(i=0;i<SAXES.length;i++){
+    ax=SAXES[i];
+    lv=vals[ax.k][0];rv=vals[ax.k][1];
+    if(lv==null)lv=50;if(rv==null)rv=100-lv;
+    d=Math.max(lv,rv);
+    if(d<=55){
+      side='eq';
+      lbl='Équilibré ('+lv+' % / '+rv+' %)';
+      txt=b?'Tu utilises les deux façons de faire selon les situations.':'Vous mobilisez les deux registres selon les situations.';
+    }else{
+      side=lv>rv?'l':'r';dom=side==='l'?ax.L:ax.R;
+      lbl=dom.l+' · '+sIntensity(d)+' ('+d+' %)';
+      txt=b?dom.bos:dom.bc;
+    }
+    var w=side==='eq'?0:(d-50);
+    axHtml+='<div class="sax">'
+      +'<div class="sax-h"><span class="sax-t">'+ax.t+'</span><span class="sax-q">'+(b?ax.qbos:ax.qbc)+'</span></div>'
+      +'<div class="sax-row">'
+      +'<span class="sax-p'+(side==='l'?' on':'')+'">'+ax.L.l+'</span>'
+      +'<div class="sax-track"><div class="sax-mid"></div>'
+      +'<div class="sax-fill '+(side==='l'?'tl':'tr')+'" data-w="'+w+'" style="width:0"></div></div>'
+      +'<span class="sax-p r'+(side==='r'?' on':'')+'">'+ax.R.l+'</span></div>'
+      +'<div class="sax-res">'+lbl+'</div>'
+      +'<div class="sax-txt">'+txt+'</div>'
+      +(ax.k==='AT'?'<div class="sax-txt" style="font-style:italic;margin-top:4px;">'+(b?'Cette dimension complète ton profil : elle montre comment tu vis la pression. Elle ne fait pas partie des 4 lettres de ton type. Aucun côté n\'est meilleur que l\'autre.'
+        :'Cette dimension complète votre profil : elle décrit votre manière de vivre la pression. Elle ne fait pas partie des 4 lettres de votre type. Aucun côté n\'est meilleur que l\'autre.')+'</div>':'')
+      +'</div>';
+  }
+  // Signification des lettres du type
+  var letters='',t=(r.type||'').slice(0,4),j,a,c;
+  for(j=0;j<SAXES.length&&j<t.length;j++){
+    a=SAXES[j];c=t.charAt(j);
+    letters+='<span class="sletter"><b>'+c+'</b> '+(c===a.L.c?a.L.l:a.R.l)+'</span>';
+  }
+  return '<div class="rsec"><h3>'+(b?'Ta signature comportementale':'Votre signature comportementale')+'</h3>'
+    +'<p class="sax-intro">'+(b?'Sur chaque axe, la barre part du centre et va vers ta préférence. Plus elle est longue, plus la préférence est nette. Aucun côté n\'est meilleur que l\'autre.'
+      :'Sur chaque axe, la barre part du centre et va vers votre préférence. Plus elle est longue, plus la préférence est nette. Aucun côté n\'est meilleur que l\'autre.')+'</p>'
+    +axHtml
+    +'<div class="codeblk"><div class="cblbl">'+(b?'Ton type RELIANCE®':'Votre type RELIANCE®')+'</div>'
+    +'<div class="cbval">'+r.type+'</div>'
+    +'<div class="cbsub">'+ti.n+'</div>'
+    +'<div class="sletters">'+letters+'</div></div></div>'
+    +'<div class="rsec"><h3>'+(b?'Ton profil en bref':'Votre profil en bref')+'</h3>'
+    +'<div class="pdesc"><p>'+ti.d+'</p></div></div>';
+}
+
+function htmlWarn(p){
+  var b=isBos(p);
+  return '<div class="rwarn"><div class="rwarn-t">⚠️ <strong>Important :</strong> '
+    +(b?'tes résultats ne seront plus disponibles quand tu fermeras cette fenêtre. Pense à les <strong>imprimer ou les enregistrer en PDF</strong> et à <strong>noter ton code résultat</strong> avant de quitter. Ton consultant pourra toujours les revoir grâce à ce code.'
+       :'vos résultats ne seront plus disponibles après la fermeture de cette fenêtre. Pensez à les <strong>imprimer ou les enregistrer en PDF</strong> et à <strong>noter votre code résultat</strong> avant de quitter. Votre consultant pourra toujours les consulter grâce à ce code.')
+    +'</div><button class="btn-pdf" onclick="window.print()">Imprimer / PDF</button></div>';
+}
+
+function htmlCodeBox(rc,p,saveOk){
+  var b=isBos(p);
+  if(rc==='DEMO')return '<div class="rcodebox"><p><strong>Mode démonstration</strong><br>Ce résultat n\'est pas enregistré.</p></div>';
+  var fail=saveOk===false?'<div class="rcfail">'+(b?'⚠️ Ton résultat n\'a pas pu être enregistré. Imprime-le ou enregistre-le en PDF maintenant, et préviens ton consultant.'
+    :'⚠️ Votre résultat n\'a pas pu être enregistré. Imprimez-le ou enregistrez-le en PDF dès maintenant, et prévenez votre consultant.')+'</div>':'';
+  return '<div class="rcodebox">'+fail+'<p><strong>'+(b?'Ton code résultat':'Votre code résultat')+'</strong><br>'
+    +(b?'Donne ce code à ton consultant.':'Communiquez ce code à votre consultant.')+'<br>'
+    +'<span style="font-size:.74rem;opacity:.55">'+(b?'Il est valable 90 jours.':'Code valable 90 jours.')+'</span></p>'
+    +'<p style="font-size:.74rem;opacity:.8;margin-top:-4px;">'+(b?'Note-le bien : tes résultats ne seront plus visibles après la fermeture de cette fenêtre.':'Notez-le bien : vos résultats ne seront plus visibles après la fermeture de cette fenêtre.')+'</p>'
+    +'<div class="rcbig" id="rcbig">'+esc(rc)+'</div>'
+    +'<div><button class="btn-cpr" id="btn-cpr">Copier le code</button>'
+    +'<button class="btn-eml" id="btn-eml">Envoyer par email</button></div></div>';
+}
+
+// mode : 'benef' (après passation) ou 'admin' (consultation)
+async function showRes(tid,r,p,mode){
+  ss('screen-results');
+  var m=TM[tid],b=isBos(p);
+  S.viewParcours=p;
+  document.getElementById('rlbl').textContent=m.sub+(mode==='admin'?' · '+(b?'BOS':'BC'):'');
+  document.getElementById('rh2').textContent=m.title;
+  document.getElementById('runame').textContent=mode==='admin'?(r._client||''):(S.user||'');
+  document.getElementById('rdt').textContent=new Date(r._date||Date.now()).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('rbody').innerHTML='<div class="nodata">'+(b?'Préparation de tes résultats…':'Préparation des résultats…')+'</div>';
+  var html=mode==='benef'?htmlWarn(p):'',i,c;
+  if(tid==='valeurs'){
+    html+=htmlV(r,p);
+    for(i=0;i<3&&i<r.sorted.length;i++){c=await loadRapport('valeurs',r.sorted[i],p);html+=renderRapportValeur(c,i+1,p);}
+  }else if(tid==='orient'){
+    html+=htmlO(r,p);
+    for(i=0;i<2&&i<r.sorted.length;i++){c=await loadRapport('orient',r.sorted[i],p);html+=renderRapportRiasec(c,i+1,p);}
+  }else{
+    html+=htmlS(r,p);
+    if(r.type){c=await loadRapport('signat',r.type,p);html+=renderRapportMbti(r.type,c,p);}
+  }
+  if(mode==='benef')html+=htmlCodeBox(r._code||'',p,S.saveOk[tid]);
+  html+='<div class="ract"><button class="btn-pdf" onclick="window.print()">Imprimer / PDF</button>';
+  if(mode==='admin')html+='<button class="btn-bdash" onclick="backToResults()">← Retour aux résultats</button>';
+  else html+='<button class="btn-bdash" onclick="showDash()">← Tableau de bord</button>';
+  html+='</div>';
+  document.getElementById('rbody').innerHTML=html;
+  setTimeout(function(){
+    var bf=Array.from(document.querySelectorAll('.bfill,.afill,.sax-fill')),k;
+    for(k=0;k<bf.length;k++)bf[k].style.width=(bf[k].dataset.w||0)+'%';
+  },120);
+}
+function showResState(tid){if(S.results[tid])showRes(tid,S.results[tid],S.parcours,'benef');}
+
+// ── Administration ──
+function swAdm(tab){
+  var tabs=Array.from(document.querySelectorAll('.atab')),panels=Array.from(document.querySelectorAll('.apanel')),i;
+  for(i=0;i<tabs.length;i++)tabs[i].classList.toggle('act',tabs[i].dataset.tab===tab);
+  for(i=0;i<panels.length;i++)panels[i].classList.remove('act');
+  document.getElementById('panel-'+tab).classList.add('act');
+  if(tab==='resultats')renderRes();
+  if(tab==='consultants'){renderCo();setCoExp();}
+}
+function backToResults(){goAdmin('resultats');}
+
+async function goAdmin(tab){
+  ss('screen-admin');
+  var isCons=S.role==='consultant';
+  var tc=document.querySelector('.atab[data-tab="consultants"]');if(tc)tc.style.display=isCons?'none':'';
+  var pc=document.getElementById('panel-consultants');if(pc)pc.style.display=isCons?'none':'';
+  var pg=document.getElementById('purge-wrap');if(pg)pg.style.display=isCons?'none':'';
+  document.getElementById('ah-title').textContent=isCons?'Espace consultant — '+((S.code&&S.code.clientName)||''):'⚙ Administration RELIANCE®';
+  var ce=document.getElementById('nc-ce');if(ce&&isCons&&!ce.value)ce.value=(S.code&&S.code.consultantEmail)||'';
+  swAdm(tab||'clients');
+  if(!tab||tab==='clients')await renderCl();
+}
+
+var _codes=null;
+async function loadCodes(force){
+  if(_codes&&!force)return _codes;
+  var rows=await rpc('tests_liste_codes',{p_auth:S.auth});
+  _codes=(rows||[]).map(function(r){return{
+    code:r.code,clientName:r.client_name,clientEmail:r.client_email||'',consultantEmail:r.consultant_email||'',
+    expiry:r.expiry,tests:r.tests||['valeurs','orient','signat'],isConsultant:!!r.is_consultant,
+    createdBy:r.created_by||'dirigeant',active:r.active!==false,createdAt:r.created_at,
+    consentGiven:!!r.consent_given,consentDate:r.consent_date||null,consentParent:!!r.consent_parent,
+    parcours:r.parcours||'bc'};});
+  return _codes;
+}
+function handleAuthError(e){
+  if(isDenied(e)){toast('Session expirée ou accès refusé. Reconnectez-vous.');doLogout();return true;}
+  toast('Erreur de connexion à la base. Réessayez.');return false;
+}
+function codeExpired(c){return c.expiry&&new Date(c.expiry+'T23:59:59')<new Date();}
+// Déc. 2026 : un mois après l'expiration (fin prévue du bilan), le code et ses résultats ne sont plus affichés.
+// Ils restent en base jusqu'à la purge (suppression définitive : routine à confier à un informaticien).
+function codeMasque(c){if(!c||c.isConsultant||!c.expiry)return false;var d=new Date(String(c.expiry).slice(0,10)+'T23:59:59');d.setMonth(d.getMonth()+1);return d<new Date();}
+
+async function renderCl(){
+  var tb=document.getElementById('tbl-cl');
+  tb.innerHTML='<tr><td colspan="9" class="nodata">Chargement...</td></tr>';
+  var codes;
+  try{codes=await loadCodes(true);}catch(e){handleAuthError(e);tb.innerHTML='';return;}
+  var html='',i,c,badge,icons,cbadge,consName,cb;
+  for(i=0;i<codes.length;i++){
+    c=codes[i];if(c.isConsultant||codeMasque(c))continue;
+    badge=!c.active?'<span class="b-su">Suspendu</span>':codeExpired(c)?'<span class="b-ex">Expiré</span>':'<span class="b-ok">Actif</span>';
+    icons='';if(c.tests){for(var t=0;t<c.tests.length;t++)icons+=TM[c.tests[t]]?TM[c.tests[t]].icon:'';}
+    cbadge=c.consentGiven?'<span class="b-ok">✓ '+fmtD(c.consentDate)+(isBos(c.parcours)&&c.consentParent?' · parents':'')+'</span>':'<span class="b-ex">En attente</span>';
+    if(c.createdBy==='dirigeant')consName='Dirigeant';
+    else{cb=codes.filter(function(x){return x.code===c.createdBy;})[0];consName=cb?cb.clientName:c.createdBy;}
+    html+='<tr><td><span class="cv">'+esc(c.code)+'</span></td><td>'+esc(c.clientName)+'</td><td>'+pBadge(c.parcours)+'</td><td>'+icons+'</td><td>'+fmtD(c.expiry)+'</td>'
+      +'<td><span style="font-size:.75rem;color:'+(c.createdBy==='dirigeant'?'var(--tl)':'var(--p)')+';">'+esc(consName)+'</span></td>'
+      +'<td>'+cbadge+'</td><td>'+badge+'</td>'
+      +'<td style="white-space:nowrap;"><button class="bsm" data-code="'+esc(c.code)+'" onclick="clip(this.dataset.code)">Copier</button>'
+      +' <button class="bsm-del" data-code="'+esc(c.code)+'" onclick="delClByCode(this.dataset.code)">✕</button></td></tr>';
+  }
+  tb.innerHTML=html||'<tr><td colspan="9" class="nodata">Aucun code client.</td></tr>';
+}
+async function delClByCode(code){
+  if(!(await askConfirm('Supprimer le code '+code+' ? Les résultats déjà enregistrés sont conservés.','Supprimer')))return;
+  try{var ok=await rpc('tests_supprimer_code',{p_auth:S.auth,p_code:code});await renderCl();toast(ok?'Code supprimé.':'Suppression impossible.');}
+  catch(e){handleAuthError(e);}
+}
+function setCoExp(){var el=document.getElementById('nco-exp');if(el&&!el.value){var d=new Date();d.setFullYear(d.getFullYear()+1);el.value=d.toISOString().slice(0,10);}}
+function selParcours(){var r=document.querySelector('input[name="nc-par"]:checked');return r?r.value:'bc';}
+
+async function createClient(){
+  var n=document.getElementById('nc-n').value.trim(),e=document.getElementById('nc-e').value.trim();
+  var exp=document.getElementById('nc-exp').value,ce=document.getElementById('nc-ce').value.trim();
+  var cu=document.getElementById('nc-cu').value.trim().toUpperCase();
+  var par=selParcours();
+  if(!n){toast('Entrez le nom du client.');return;}
+  if(!exp){toast("Choisissez une date d'expiration.");return;}
+  var tests=[];
+  if(document.getElementById('ck-v').checked)tests.push('valeurs');
+  if(document.getElementById('ck-o').checked)tests.push('orient');
+  if(document.getElementById('ck-s').checked)tests.push('signat');
+  if(!tests.length){toast('Sélectionnez au moins un test.');return;}
+  var code=cu||genCode(par);
+  try{
+    var r=await rpc('tests_creer_code',{p_auth:S.auth,p_code:code,p_client_name:n,p_client_email:e,p_consultant_email:ce,
+      p_expiry:exp,p_tests:tests,p_is_consultant:false,p_parcours:par});
+    if(!r||!r.ok){toast(r&&r.err==='exists'?'Ce code existe déjà. Choisissez-en un autre.':'Création impossible.');return;}
+    document.getElementById('nc-n').value='';document.getElementById('nc-e').value='';document.getElementById('nc-cu').value='';
+    await renderCl();toast('✓ Code '+r.code+' ('+(par==='bos'?'BOS':'BC')+') créé pour '+n);
+  }catch(e2){handleAuthError(e2);}
+}
+
+async function renderCo(){
+  var el=document.getElementById('tbl-co');if(!el)return;
+  el.innerHTML='<tr><td colspan="7" class="nodata">Chargement...</td></tr>';
+  var codes;
+  try{codes=await loadCodes(true);}catch(e){handleAuthError(e);el.innerHTML='';return;}
+  var cons=codes.filter(function(c){return c.isConsultant;}),html='',i,c,active,badge,icons;
+  for(i=0;i<cons.length;i++){
+    c=cons[i];active=c.active&&!codeExpired(c);
+    badge=!c.active?'<span class="b-su">Suspendu</span>':codeExpired(c)?'<span class="b-ex">Expiré</span>':'<span class="b-ok">Actif</span>';
+    icons='';if(c.tests){for(var t=0;t<c.tests.length;t++)icons+=TM[c.tests[t]]?TM[c.tests[t]].icon:'';}
+    html+='<tr><td><span class="cv">'+esc(c.code)+'</span></td><td>'+esc(c.clientName)+'</td><td style="font-size:.76rem;">'+esc(c.clientEmail||'—')+'</td><td>'+icons+'</td><td>'+fmtD(c.expiry)+'</td><td>'+badge+'</td>'
+      +'<td style="white-space:nowrap;"><button class="bsm" data-code="'+esc(c.code)+'" onclick="clip(this.dataset.code)">Copier</button>'
+      +' <button class="bsm-sus" data-code="'+esc(c.code)+'" data-act="'+(c.active?'1':'0')+'" onclick="toggleCoByCode(this.dataset.code,this.dataset.act===\'1\')">'+(c.active?'Suspendre':'Réactiver')+'</button>'
+      +' <button class="bsm-del" data-code="'+esc(c.code)+'" onclick="delCoByCode(this.dataset.code)">✕</button></td></tr>';
+  }
+  el.innerHTML=html||'<tr><td colspan="7" class="nodata">Aucun consultant créé.</td></tr>';
+}
+
+async function createConsultant(){
+  var n=document.getElementById('nco-n').value.trim(),e=document.getElementById('nco-e').value.trim(),exp=document.getElementById('nco-exp').value;
+  if(!n){toast('Entrez le nom du consultant.');return;}if(!exp){toast("Choisissez une date d'expiration.");return;}
+  var tests=[];
+  if(document.getElementById('ck-cov').checked)tests.push('valeurs');
+  if(document.getElementById('ck-coo').checked)tests.push('orient');
+  if(document.getElementById('ck-cos').checked)tests.push('signat');
+  if(!tests.length){toast('Sélectionnez au moins un test.');return;}
+  try{
+    var r=await rpc('tests_creer_code',{p_auth:S.auth,p_code:genConsCode(),p_client_name:n,p_client_email:e,p_consultant_email:e,
+      p_expiry:exp,p_tests:tests,p_is_consultant:true,p_parcours:'bc'});
+    if(!r||!r.ok){toast('Création impossible, réessayez.');return;}
+    document.getElementById('nco-n').value='';document.getElementById('nco-e').value='';
+    await renderCo();toast('✓ Consultant créé : '+r.code);
+  }catch(err){handleAuthError(err);}
+}
+async function toggleCoByCode(code,isActive){
+  try{await rpc('tests_set_actif',{p_auth:S.auth,p_code:code,p_active:!isActive});await renderCo();toast(isActive?'Accès suspendu.':'Consultant réactivé.');}
+  catch(e){handleAuthError(e);}
+}
+async function delCoByCode(code){
+  if(!(await askConfirm('Supprimer définitivement le consultant '+code+' ? Les codes et résultats de ses clients sont conservés.','Supprimer')))return;
+  try{await rpc('tests_supprimer_code',{p_auth:S.auth,p_code:code});await renderCo();toast('Consultant supprimé.');}
+  catch(e){handleAuthError(e);}
+}
+
+var _resCache=[];
+function mapRes(r){return{code:r.result_code,client:r.client_name,test:r.test_id,data:r.data||{},accessCode:r.access_code,date:r.created_at,parcours:r.parcours||'bc'};}
+async function renderRes(){
+  var el=document.getElementById('res-list');
+  el.innerHTML='<div class="nodata">Chargement...</div>';
+  var arr;
+  try{arr=((await rpc('tests_liste_resultats',{p_auth:S.auth}))||[]).map(mapRes);}catch(e){handleAuthError(e);el.innerHTML='';return;}
+  try{var cds=await loadCodes(),msk={};cds.forEach(function(c){if(codeMasque(c))msk[c.code]=1;});arr=arr.filter(function(r){return !msk[r.accessCode];});}catch(e){}
+  _resCache=arr;
+  if(!arr.length){el.innerHTML='<div class="nodata">Aucun résultat.</div>';return;}
+  var html='',i,r,m;
+  for(i=0;i<arr.length;i++){
+    r=arr[i];m=TM[r.test];
+    html+='<div class="rentry"><div class="rentry-h"><div class="rentry-n">'+esc(r.client)+' '+pBadge(r.parcours)+'</div>'
+      +'<div style="display:flex;gap:7px;align-items:center;"><div class="rentry-d">'+fmtD(r.date)+'</div>'
+      +'<button class="btn-view" data-idx="'+i+'" onclick="viewRes(parseInt(this.dataset.idx,10))">Voir</button></div></div>'
+      +'<div><span class="tbadge">'+(m?m.icon+' '+m.title:esc(r.test))+'</span></div><div class="rcode">Code : '+esc(r.code)+'</div></div>';
+  }
+  el.innerHTML=html;
+}
+function openRes(r){
+  var res=r.data||{};
+  res._code=r.code;res._date=r.date;res._client=r.client;res._test=r.test;
+  showRes(r.test,res,r.parcours,'admin');
+}
+function viewRes(idx){var r=_resCache[idx];if(r)openRes(r);}
+async function lookupRes(){
+  var code=document.getElementById('res-lu').value.trim().toUpperCase();
+  if(!code){toast('Saisissez un code résultat.');return;}
+  try{
+    var row=await rpc('tests_resultat',{p_auth:S.auth,p_result_code:code});
+    if(!row){toast('Code introuvable.');return;}
+    var rr=mapRes(row);
+    try{var cds=await loadCodes(),cc=cds.filter(function(c){return c.code===rr.accessCode;})[0];if(codeMasque(cc)){toast('Résultat masqué : code expiré depuis plus d\'un mois.');return;}}catch(e){}
+    openRes(rr);
+  }catch(e){handleAuthError(e);}
+}
+async function purgeRes(){
+  if(!(await askConfirm('Supprimer définitivement les résultats de plus de 3 ans ? Les résultats plus récents ne sont pas touchés.','Purger')))return;
+  try{var n=await rpc('tests_purger_resultats',{p_auth:S.auth});toast(n+' résultat(s) de plus de 3 ans supprimé(s).');renderRes();}
+  catch(e){handleAuthError(e);}
+}
+
+function copyDevPrompt(){var el=document.getElementById('devprompt');if(!el)return;navigator.clipboard.writeText(el.textContent).then(function(){toast('Copié !');});}
+
+async function exportConsentements(){
+  var codes;
+  try{codes=await loadCodes(true);}catch(e){handleAuthError(e);return;}
+  var rows=[['Code','Client','Email','Parcours','Consentement','Date','Accord parental (BOS)','Expiration','Statut']];
+  codes.forEach(function(c){
+    if(c.isConsultant)return;
+    rows.push([c.code,c.clientName,c.clientEmail||'',isBos(c.parcours)?'BOS':'BC',c.consentGiven?'Oui':'Non',
+      c.consentDate?fmtD(c.consentDate):'',isBos(c.parcours)?(c.consentParent?'Oui':'Non'):'',
+      c.expiry?fmtD(c.expiry):'',!c.active?'Suspendu':codeExpired(c)?'Expiré':'Actif']);
+  });
+  var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(';');}).join('\n');
+  var blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='consentements_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();URL.revokeObjectURL(url);toast('Export téléchargé');
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  var ll=document.getElementById('logo-login'),ld=document.getElementById('logo-dash');
+  if(ll)ll.src=LOGO_URI;if(ld)ld.src=LOGO_URI;
+  var d=new Date();d.setMonth(d.getMonth()+6);
+  var el=document.getElementById('nc-exp');if(el)el.value=d.toISOString().slice(0,10);
+  document.getElementById('inp-code').addEventListener('keypress',function(e){if(e.key==='Enter')doLogin();});
+  document.getElementById('inp-name').addEventListener('keypress',function(e){if(e.key==='Enter')doLogin();});
+  document.getElementById('admpw').addEventListener('keypress',function(e){if(e.key==='Enter')doAdminLogin();});
+  var mo=Array.from(document.querySelectorAll('.moverlay'));
+  for(var mi=0;mi<mo.length;mi++){(function(m){m.addEventListener('click',function(e){if(e.target===m&&m.id!=='m-confirm')m.classList.remove('open');});})(mo[mi]);}
+  document.getElementById('rbody').addEventListener('click',function(e){
+    var rc=document.getElementById('rcbig');
+    if(e.target&&e.target.id==='btn-cpr'&&rc){navigator.clipboard.writeText(rc.textContent).then(function(){toast('Code copié !');});}
+    if(e.target&&e.target.id==='btn-eml'&&rc){
+      var code=rc.textContent,consEmail=(S.code&&S.code.consultantEmail)||'',b=isBos();
+      var subj=encodeURIComponent('Résultats RELIANCE® — '+(S.user||''));
+      var bd=encodeURIComponent(b?'Bonjour,\n\nVoici mon code résultat : '+code+'\n\nÀ bientôt,\n'+(S.user||'')
+        :'Bonjour,\n\nCode résultat : '+code+'\n\nCordialement,\n'+(S.user||''));
+      window.open('mailto:'+consEmail+'?subject='+subj+'&body='+bd);
+    }
+  });
+});
+</script>
+</body>
+</html>
